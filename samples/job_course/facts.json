@@ -1,0 +1,37 @@
+{
+  "facts": [
+    {
+      "id": "F1",
+      "type": "deadline",
+      "text": "115/11/2 (一) 0:00 至 115/12/11 (五) 23:59。",
+      "source": "115-1 期中停修公告.pdf",
+      "source_url": "https://www.cgu.edu.tw/academic/ServerFile/Get/06fb0dc6-5ea4-427b-b68e-b24a9e2de61d?nodeId=10892&sId=85459&isCms=False",
+      "page": 1,
+      "verified": true,
+      "origin": "ai"
+    },
+    {
+      "id": "F2",
+      "type": "eligibility",
+      "text": "停修課程後，總修讀學分數仍需符合最低應修學分數下限之限制（大三含以下 12 學分、大四 9 學分、延畢生及研究生仍有修課學分數即可）。",
+      "source": "115-1 期中停修公告.pdf",
+      "source_url": "https://www.cgu.edu.tw/academic/ServerFile/Get/06fb0dc6-5ea4-427b-b68e-b24a9e2de61d?nodeId=10892&sId=85459&isCms=False",
+      "page": 1,
+      "verified": true,
+      "origin": "ai"
+    },
+    {
+      "id": "F3",
+      "type": "documents",
+      "text": "期中停修申請單",
+      "source": "115-1 期中停修公告.pdf",
+      "source_url": "https://www.cgu.edu.tw/academic/ServerFile/Get/06fb0dc6-5ea4-427b-b68e-b24a9e2de61d?nodeId=10892&sId=85459&isCms=False",
+      "page": 1,
+      "verified": true,
+      "origin": "ai"
+    }
+  ],
+  "missing": [
+    "amount"
+  ]
+}

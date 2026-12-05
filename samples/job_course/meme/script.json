@@ -1,0 +1,90 @@
+{
+  "style": "meme",
+  "title": "115-1 Applying for Course Withdrawal (申請課程停修)",
+  "origin": "template",
+  "category": "course",
+  "cards": [
+    {
+      "id": "opening",
+      "heading": "先別滑走",
+      "caption": "申請課程停修",
+      "fact_ids": [],
+      "quote": "",
+      "page_label": "",
+      "image": "course",
+      "lines": [
+        {
+          "id": "opening-1",
+          "template": "欸，這則公告有重點，快速帶你看完。",
+          "text": "欸，這則公告有重點，快速帶你看完。",
+          "spoken": "欸，這則公告有重點，快速帶你看完。"
+        }
+      ]
+    },
+    {
+      "id": "deadline",
+      "heading": "死線警報",
+      "caption": "錯過就沒了",
+      "fact_ids": [
+        "F1",
+        "F3"
+      ],
+      "quote": "115/11/2 (一) 0:00 至 115/12/11 (五) 23:59。",
+      "page_label": "附件第 1 頁",
+      "image": "course",
+      "lines": [
+        {
+          "id": "deadline-1",
+          "template": "死線在這：{F1}",
+          "text": "死線在這：115/11/2 (一) 0:00 至 115/12/11 (五) 23:59。",
+          "spoken": "死線在這：一百一十五年十一月二日星期一零點至一百一十五年十二月十一日星期五二十三點五十九分。"
+        },
+        {
+          "id": "deadline-2",
+          "template": "要交的東西：{F3}",
+          "text": "要交的東西：期中停修申請單。",
+          "spoken": "要交的東西：期中停修申請單。"
+        }
+      ]
+    },
+    {
+      "id": "eligibility",
+      "heading": "你符合嗎",
+      "caption": "先對一下條件",
+      "fact_ids": [
+        "F2"
+      ],
+      "quote": "停修課程後，總修讀學分數仍需符合最低應修學分數下限之限制（大三含以下 12 學分、大四 9 學分、延畢生及研究生仍有修課學分數即可）。",
+      "page_label": "附件第 1 頁",
+      "image": "course",
+      "lines": [
+        {
+          "id": "eligibility-1",
+          "template": "先看你符不符合：{F2}",
+          "text": "先看你符不符合：停修課程後，總修讀學分數仍需符合最低應修學分數下限之限制（大三含以下 12 學分、大四 9 學分、延畢生及研究生仍有修課學分數即可）。",
+          "spoken": "先看你符不符合：停修課程後，總修讀學分數仍需符合最低應修學分數下限之限制大三含以下十二學分、大四九學分、延畢生及研究生仍有修課學分數即可。"
+        }
+      ]
+    },
+    {
+      "id": "closing",
+      "heading": "別拖",
+      "caption": "細節以原文為準",
+      "fact_ids": [],
+      "quote": "",
+      "page_label": "",
+      "image": "course",
+      "lines": [
+        {
+          "id": "closing-1",
+          "template": "不要拖到最後，細節點回原文看。",
+          "text": "不要拖到最後，細節點回原文看。",
+          "spoken": "不要拖到最後，細節點回原文看。"
+        }
+      ]
+    }
+  ],
+  "warnings": [
+    "eligibility-1 有 75 字，超過台詞上限 70"
+  ]
+}

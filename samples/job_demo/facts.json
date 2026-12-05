@@ -1,0 +1,65 @@
+{
+  "facts": [
+    {
+      "id": "F1",
+      "type": "deadline",
+      "text": "即日起至115年12月11日(星期五)止受理收件",
+      "source": "內文",
+      "source_url": "https://www.cgu.edu.tw/studentaffairs/Subject/Detail/86269?nodeId=7622",
+      "page": 0,
+      "verified": true,
+      "origin": "ai"
+    },
+    {
+      "id": "F2",
+      "type": "deadline",
+      "text": "符合資格者，請於115年12月11日前，依表單格式上傳佐證資料。",
+      "source": "內文",
+      "source_url": "https://www.cgu.edu.tw/studentaffairs/Subject/Detail/86269?nodeId=7622",
+      "page": 0,
+      "verified": true,
+      "origin": "ai"
+    },
+    {
+      "id": "F3",
+      "type": "eligibility",
+      "text": "具中華民國國籍且正式學籍之本校學士班在學生（不含延修生、一年級學生），且無休學、退學或勒令退學情事者。",
+      "source": "內文",
+      "source_url": "https://www.cgu.edu.tw/studentaffairs/Subject/Detail/86269?nodeId=7622",
+      "page": 0,
+      "verified": true,
+      "origin": "ai"
+    },
+    {
+      "id": "F4",
+      "type": "eligibility",
+      "text": "前一學年度學業成績班排名前30％（含）以內，操行成績達80分（含）以上，且未受申誡（含）以上處分者。",
+      "source": "附件3_長庚大學清寒優秀學生勵學獎學金發給原則1151124.pdf",
+      "source_url": "https://www.cgu.edu.tw/studentaffairs/ServerFile/Get/9ebc333d-5a8d-42a0-b74c-74ee46a1f6c7?nodeId=7622&sId=86269&isCms=False",
+      "page": 1,
+      "verified": true,
+      "origin": "ai"
+    },
+    {
+      "id": "F5",
+      "type": "amount",
+      "text": "A類組每生每月新臺幣8,000元;B類組每生每月新臺幣10,000元。",
+      "source": "內文",
+      "source_url": "https://www.cgu.edu.tw/studentaffairs/Subject/Detail/86269?nodeId=7622",
+      "page": 0,
+      "verified": true,
+      "origin": "ai"
+    },
+    {
+      "id": "F6",
+      "type": "documents",
+      "text": "提供【114學年度】有利審查之佐證資料",
+      "source": "內文",
+      "source_url": "https://www.cgu.edu.tw/studentaffairs/Subject/Detail/86269?nodeId=7622",
+      "page": 0,
+      "verified": true,
+      "origin": "ai"
+    }
+  ],
+  "missing": []
+}

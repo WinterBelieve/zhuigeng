@@ -1,0 +1,88 @@
+{
+  "style": "meme",
+  "title": "長庚大學清寒優秀學生勵學獎學金，12/11日截止收件",
+  "origin": "template",
+  "category": "scholarship",
+  "cards": [
+    {
+      "id": "opening",
+      "heading": "先別滑走",
+      "caption": "長庚大學清寒優秀學生勵學獎學金",
+      "fact_ids": [],
+      "quote": "",
+      "page_label": "",
+      "image": "scholarship",
+      "lines": [
+        {
+          "id": "opening-1",
+          "template": "欸，這則公告有重點，快速帶你看完。",
+          "text": "欸，這則公告有重點，快速帶你看完。",
+          "spoken": "欸，這則公告有重點，快速帶你看完。"
+        }
+      ]
+    },
+    {
+      "id": "deadline",
+      "heading": "死線警報",
+      "caption": "錯過就沒了",
+      "fact_ids": [
+        "F1"
+      ],
+      "quote": "即日起至115年12月11日(星期五)止受理收件",
+      "page_label": "內文",
+      "image": "scholarship",
+      "lines": [
+        {
+          "id": "deadline-1",
+          "template": "死線在這：{F1}",
+          "text": "死線在這：即日起至115年12月11日(星期五)止受理收件。",
+          "spoken": "死線在這：即日起至一百一十五年十二月十一日星期五止受理收件。"
+        }
+      ]
+    },
+    {
+      "id": "eligibility",
+      "heading": "你符合嗎",
+      "caption": "先對一下條件",
+      "fact_ids": [
+        "F3",
+        "F5"
+      ],
+      "quote": "具中華民國國籍且正式學籍之本校學士班在學生（不含延修生、一年級學生），且無休學、退學或勒令退學情事者。",
+      "page_label": "內文",
+      "image": "scholarship",
+      "lines": [
+        {
+          "id": "eligibility-1",
+          "template": "先看你符不符合：{F3}",
+          "text": "先看你符不符合：具中華民國國籍且正式學籍之本校學士班在學生（不含延修生、一年級學生），且無休學、退學或勒令退學情事者。",
+          "spoken": "先看你符不符合：具中華民國國籍且正式學籍之本校學士班在學生不含延修生、一年級學生，且無休學、退學或勒令退學情事者。"
+        },
+        {
+          "id": "eligibility-2",
+          "template": "錢的部分：{F5}",
+          "text": "錢的部分：A類組每生每月新臺幣8,000元;B類組每生每月新臺幣10,000元。",
+          "spoken": "錢的部分：A類組每生每月新臺幣八千元；B類組每生每月新臺幣一萬元。"
+        }
+      ]
+    },
+    {
+      "id": "closing",
+      "heading": "別拖",
+      "caption": "細節以原文為準",
+      "fact_ids": [],
+      "quote": "",
+      "page_label": "",
+      "image": "scholarship",
+      "lines": [
+        {
+          "id": "closing-1",
+          "template": "不要拖到最後，細節點回原文看。",
+          "text": "不要拖到最後，細節點回原文看。",
+          "spoken": "不要拖到最後，細節點回原文看。"
+        }
+      ]
+    }
+  ],
+  "warnings": []
+}

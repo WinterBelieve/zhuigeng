@@ -1,0 +1,88 @@
+{
+  "style": "formal",
+  "title": "長庚大學清寒優秀學生勵學獎學金，12/11日截止收件",
+  "origin": "template",
+  "category": "scholarship",
+  "cards": [
+    {
+      "id": "opening",
+      "heading": "公告重點",
+      "caption": "長庚大學清寒優秀學生勵學獎學金",
+      "fact_ids": [],
+      "quote": "",
+      "page_label": "",
+      "image": "scholarship",
+      "lines": [
+        {
+          "id": "opening-1",
+          "template": "這則公告的重點，一次看完。",
+          "text": "這則公告的重點，一次看完。",
+          "spoken": "這則公告的重點，一次看完。"
+        }
+      ]
+    },
+    {
+      "id": "deadline",
+      "heading": "截止日",
+      "caption": "請留意期限",
+      "fact_ids": [
+        "F1"
+      ],
+      "quote": "即日起至115年12月11日(星期五)止受理收件",
+      "page_label": "內文",
+      "image": "scholarship",
+      "lines": [
+        {
+          "id": "deadline-1",
+          "template": "請注意期限：{F1}",
+          "text": "請注意期限：即日起至115年12月11日(星期五)止受理收件。",
+          "spoken": "請注意期限：即日起至一百一十五年十二月十一日星期五止受理收件。"
+        }
+      ]
+    },
+    {
+      "id": "eligibility",
+      "heading": "資格條件",
+      "caption": "請確認你符合條件",
+      "fact_ids": [
+        "F3",
+        "F5"
+      ],
+      "quote": "具中華民國國籍且正式學籍之本校學士班在學生（不含延修生、一年級學生），且無休學、退學或勒令退學情事者。",
+      "page_label": "內文",
+      "image": "scholarship",
+      "lines": [
+        {
+          "id": "eligibility-1",
+          "template": "資格條件：{F3}",
+          "text": "資格條件：具中華民國國籍且正式學籍之本校學士班在學生（不含延修生、一年級學生），且無休學、退學或勒令退學情事者。",
+          "spoken": "資格條件：具中華民國國籍且正式學籍之本校學士班在學生不含延修生、一年級學生，且無休學、退學或勒令退學情事者。"
+        },
+        {
+          "id": "eligibility-2",
+          "template": "金額：{F5}",
+          "text": "金額：A類組每生每月新臺幣8,000元;B類組每生每月新臺幣10,000元。",
+          "spoken": "金額：A類組每生每月新臺幣八千元；B類組每生每月新臺幣一萬元。"
+        }
+      ]
+    },
+    {
+      "id": "closing",
+      "heading": "回到原文",
+      "caption": "詳細規定以原文為準",
+      "fact_ids": [],
+      "quote": "",
+      "page_label": "",
+      "image": "scholarship",
+      "lines": [
+        {
+          "id": "closing-1",
+          "template": "詳細內容請點回原文確認。",
+          "text": "詳細內容請點回原文確認。",
+          "spoken": "詳細內容請點回原文確認。"
+        }
+      ]
+    }
+  ],
+  "warnings": []
+}

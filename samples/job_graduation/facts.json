@@ -1,0 +1,87 @@
+{
+  "facts": [
+    {
+      "id": "F1",
+      "type": "deadline",
+      "text": "英檢、深耕登記截止日 116/02/12，逾期者無法本學期離校，需再修讀下學期。",
+      "source": "115學年度第一學期大學部畢業生辦理離校手續及領取學位證書時間.pdf",
+      "source_url": "https://www.cgu.edu.tw/academic/ServerFile/Get/c1617525-59c9-4898-bbfb-147628ae8e2d?nodeId=10893&sId=86097&isCms=False",
+      "page": 1,
+      "verified": true,
+      "origin": "ai"
+    },
+    {
+      "id": "F2",
+      "type": "deadline",
+      "text": "本學期離校線上核簽系統需於 2/12 前傳簽申請，最遲於 2/19 完成。",
+      "source": "115學年度第一學期大學部畢業生辦理離校手續及領取學位證書時間.pdf",
+      "source_url": "https://www.cgu.edu.tw/academic/ServerFile/Get/c1617525-59c9-4898-bbfb-147628ae8e2d?nodeId=10893&sId=86097&isCms=False",
+      "page": 1,
+      "verified": true,
+      "origin": "ai"
+    },
+    {
+      "id": "F3",
+      "type": "eligibility",
+      "text": "讀滿學期數或延畢生，若符合畢業資格同學注意事項",
+      "source": "115學年度第一學期大學部畢業生辦理離校手續及領取學位證書時間.pdf",
+      "source_url": "https://www.cgu.edu.tw/academic/ServerFile/Get/c1617525-59c9-4898-bbfb-147628ae8e2d?nodeId=10893&sId=86097&isCms=False",
+      "page": 1,
+      "verified": true,
+      "origin": "ai"
+    },
+    {
+      "id": "F4",
+      "type": "eligibility",
+      "text": "通過語文中心英文門檻",
+      "source": "115學年度第一學期大學部畢業生辦理離校手續及領取學位證書時間.pdf",
+      "source_url": "https://www.cgu.edu.tw/academic/ServerFile/Get/c1617525-59c9-4898-bbfb-147628ae8e2d?nodeId=10893&sId=86097&isCms=False",
+      "page": 1,
+      "verified": true,
+      "origin": "ai"
+    },
+    {
+      "id": "F5",
+      "type": "eligibility",
+      "text": "完成深耕學分認證",
+      "source": "115學年度第一學期大學部畢業生辦理離校手續及領取學位證書時間.pdf",
+      "source_url": "https://www.cgu.edu.tw/academic/ServerFile/Get/c1617525-59c9-4898-bbfb-147628ae8e2d?nodeId=10893&sId=86097&isCms=False",
+      "page": 1,
+      "verified": true,
+      "origin": "ai"
+    },
+    {
+      "id": "F6",
+      "type": "eligibility",
+      "text": "修滿各系規定之畢業學分",
+      "source": "115學年度第一學期大學部畢業生辦理離校手續及領取學位證書時間.pdf",
+      "source_url": "https://www.cgu.edu.tw/academic/ServerFile/Get/c1617525-59c9-4898-bbfb-147628ae8e2d?nodeId=10893&sId=86097&isCms=False",
+      "page": 1,
+      "verified": true,
+      "origin": "ai"
+    },
+    {
+      "id": "F7",
+      "type": "documents",
+      "text": "攜帶學生證至教務處領取畢業證書(委託他人：請提供委託書、學生證予被委託人辦理代領)",
+      "source": "115學年度第一學期大學部畢業生辦理離校手續及領取學位證書時間.pdf",
+      "source_url": "https://www.cgu.edu.tw/academic/ServerFile/Get/c1617525-59c9-4898-bbfb-147628ae8e2d?nodeId=10893&sId=86097&isCms=False",
+      "page": 1,
+      "verified": true,
+      "origin": "ai"
+    },
+    {
+      "id": "F8",
+      "type": "documents",
+      "text": "「090A 畢業離校手續單」",
+      "source": "115學年度第一學期大學部畢業生辦理離校手續及領取學位證書時間.pdf",
+      "source_url": "https://www.cgu.edu.tw/academic/ServerFile/Get/c1617525-59c9-4898-bbfb-147628ae8e2d?nodeId=10893&sId=86097&isCms=False",
+      "page": 1,
+      "verified": true,
+      "origin": "ai"
+    }
+  ],
+  "missing": [
+    "amount"
+  ]
+}

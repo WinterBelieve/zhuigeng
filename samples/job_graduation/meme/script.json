@@ -1,0 +1,88 @@
+{
+  "style": "meme",
+  "title": "115學年度第1學期大學部畢業生辦理離校手續及領取學位證書時間",
+  "origin": "template",
+  "category": "graduation",
+  "cards": [
+    {
+      "id": "opening",
+      "heading": "先別滑走",
+      "caption": "115學年度第1學期大學部畢業生辦理離校手續及…",
+      "fact_ids": [],
+      "quote": "",
+      "page_label": "",
+      "image": "graduation",
+      "lines": [
+        {
+          "id": "opening-1",
+          "template": "欸，這則公告有重點，快速帶你看完。",
+          "text": "欸，這則公告有重點，快速帶你看完。",
+          "spoken": "欸，這則公告有重點，快速帶你看完。"
+        }
+      ]
+    },
+    {
+      "id": "deadline",
+      "heading": "死線警報",
+      "caption": "錯過就沒了",
+      "fact_ids": [
+        "F1",
+        "F7"
+      ],
+      "quote": "英檢、深耕登記截止日 116/02/12，逾期者無法本學期離校，需再修讀下學期。",
+      "page_label": "附件第 1 頁",
+      "image": "graduation",
+      "lines": [
+        {
+          "id": "deadline-1",
+          "template": "死線在這：{F1}",
+          "text": "死線在這：英檢、深耕登記截止日 116/02/12，逾期者無法本學期離校，需再修讀下學期。",
+          "spoken": "死線在這：英檢、深耕登記截止日一百一十六年二月十二日，逾期者無法本學期離校，需再修讀下學期。"
+        },
+        {
+          "id": "deadline-2",
+          "template": "要交的東西：{F7}",
+          "text": "要交的東西：攜帶學生證至教務處領取畢業證書(委託他人：請提供委託書、學生證予被委託人辦理代領)。",
+          "spoken": "要交的東西：攜帶學生證至教務處領取畢業證書委託他人：請提供委託書、學生證予被委託人辦理代領。"
+        }
+      ]
+    },
+    {
+      "id": "eligibility",
+      "heading": "你符合嗎",
+      "caption": "先對一下條件",
+      "fact_ids": [
+        "F3"
+      ],
+      "quote": "讀滿學期數或延畢生，若符合畢業資格同學注意事項",
+      "page_label": "附件第 1 頁",
+      "image": "graduation",
+      "lines": [
+        {
+          "id": "eligibility-1",
+          "template": "先看你符不符合：{F3}",
+          "text": "先看你符不符合：讀滿學期數或延畢生，若符合畢業資格同學注意事項。",
+          "spoken": "先看你符不符合：讀滿學期數或延畢生，若符合畢業資格同學注意事項。"
+        }
+      ]
+    },
+    {
+      "id": "closing",
+      "heading": "別拖",
+      "caption": "細節以原文為準",
+      "fact_ids": [],
+      "quote": "",
+      "page_label": "",
+      "image": "graduation",
+      "lines": [
+        {
+          "id": "closing-1",
+          "template": "不要拖到最後，細節點回原文看。",
+          "text": "不要拖到最後，細節點回原文看。",
+          "spoken": "不要拖到最後，細節點回原文看。"
+        }
+      ]
+    }
+  ],
+  "warnings": []
+}
