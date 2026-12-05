@@ -4,7 +4,7 @@
     "每則公告用 url 對應；items 是核對用的四大欄（截止日、資格、金額、應備文件），格式與 stages/check 相同。",
     "page：內文記 0，附件從 1 開始；text 是原文字串，一字不改（連相容字的編碼都照原文）；比對前先做 NFKC 再去掉空白。",
     "text 為 null 表示原文沒有寫這一欄。also_in：同一句也出現在別的位置。",
-    "other_notes：不屬於四大欄、但值得看的句子，不參與核對。承辦人姓名、分機、信箱一律不放。"
+    "other_notes：不屬於四大欄、但值得看的句子，不參與核對。公告上的承辦窗口（單位、承辦人、分機、信箱、總機）照原文保留，列為「聯絡窗口」（type other）。"
   ],
   "announcements": [
     {
@@ -72,6 +72,15 @@
           "page": 1,
           "language": "zh-Hant",
           "note": "在線上核簽系統（Flow）填的表單，不是紙本"
+        },
+        {
+          "answer_id": "contact-1",
+          "label": "聯絡窗口",
+          "type": "other",
+          "text": "如有疑問請洽教務處課務組鄭先生，分機 5981。",
+          "source": "115-1 期中停修公告.pdf",
+          "page": 1,
+          "language": "zh-Hant"
         }
       ],
       "missing": [

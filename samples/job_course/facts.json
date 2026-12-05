@@ -29,6 +29,17 @@
       "page": 1,
       "verified": true,
       "origin": "ai"
+    },
+    {
+      "id": "F4",
+      "type": "other",
+      "label": "聯絡窗口",
+      "text": "如有疑問請洽教務處課務組鄭先生，分機 5981。",
+      "source": "115-1 期中停修公告.pdf",
+      "source_url": "https://www.cgu.edu.tw/academic/ServerFile/Get/06fb0dc6-5ea4-427b-b68e-b24a9e2de61d?nodeId=10892&sId=85459&isCms=False",
+      "page": 1,
+      "verified": true,
+      "origin": "ai"
     }
   ],
   "missing": [

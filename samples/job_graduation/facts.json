@@ -79,6 +79,17 @@
       "page": 1,
       "verified": true,
       "origin": "ai"
+    },
+    {
+      "id": "F9",
+      "type": "other",
+      "label": "聯絡窗口",
+      "text": "經辦聯繫資訊：(學校總機 03-2118800) 教務處註冊組 英文門檻 3194 (洪小姐) ep 問卷 5613 (黃小姐) 深耕 2010 (張小姐)",
+      "source": "115學年度第一學期大學部畢業生辦理離校手續及領取學位證書時間.pdf",
+      "source_url": "https://www.cgu.edu.tw/academic/ServerFile/Get/c1617525-59c9-4898-bbfb-147628ae8e2d?nodeId=10893&sId=86097&isCms=False",
+      "page": 1,
+      "verified": true,
+      "origin": "ai"
     }
   ],
   "missing": [
