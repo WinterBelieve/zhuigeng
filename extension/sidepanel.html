@@ -90,6 +90,7 @@
       }
 
       .connection-dot.online { background: var(--green); }
+      .connection-dot.offline { background: var(--accent); }
 
       .controls {
         display: grid;
@@ -111,6 +112,8 @@
         padding: 8px 12px;
         transition: background 160ms ease, color 160ms ease, border-color 160ms ease;
       }
+
+      .style-button:disabled { cursor: wait; opacity: 0.6; }
 
       .style-button[aria-pressed="true"] {
         border-color: var(--ink);
@@ -335,7 +338,7 @@
           <p class="progress-detail" id="progressDetail"></p>
         </section>
 
-        <p class="footer-note">資料先以本機範例展示，產生後會換成公告內容。</p>
+        <p class="footer-note">後端未連線時，會改用本機 Mock 資料展示。</p>
         <label class="sample-controls" for="sampleState">
           展示狀態
           <select id="sampleState">
