@@ -1,0 +1,25 @@
+{
+  "manifest_version": 3,
+  "name": "追庚：公告重點，一滑就懂",
+  "version": "0.1.0",
+  "description": "把校園公告的截止日與資格整理成易讀重點。",
+  "minimum_chrome_version": "114",
+  "permissions": [
+    "sidePanel",
+    "scripting",
+    "activeTab"
+  ],
+  "host_permissions": [
+    "http://127.0.0.1/*"
+  ],
+  "background": {
+    "service_worker": "background.js",
+    "type": "module"
+  },
+  "action": {
+    "default_title": "開啟追庚"
+  },
+  "side_panel": {
+    "default_path": "sidepanel.html"
+  }
+}

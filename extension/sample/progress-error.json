@@ -1,0 +1,9 @@
+{
+  "simulation": true,
+  "job_id": "sample-job",
+  "style": "meme",
+  "stage": "error",
+  "facts": [],
+  "video_url": "",
+  "error": "範例錯誤訊息"
+}
