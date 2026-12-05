@@ -52,7 +52,7 @@ def category(title, facts_doc):
     for name, pattern in CATEGORIES:
         if pattern.search(text):
             return name
-    return ""
+    return "general"  # 不屬於上面三類（例如活動公告、Outlook 信件）就用一般公告的背景
 
 
 DATE_IN_TITLE = re.compile(r"\d{2,3}年\d{1,2}月\d{1,2}日|\d{1,4}/\d{1,2}(?:/\d{1,2})?|\d{1,2}月\d{1,2}日")

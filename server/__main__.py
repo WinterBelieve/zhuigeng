@@ -47,6 +47,21 @@ work = queue.Queue()
 pending = set()
 
 
+def chinese_part(text):
+    """Outlook 的中英雙語公告：只留前面的中文，從第一段長英文開始切掉（隊長決定英文先不用）。"""
+    lines = text.splitlines()
+    cjk_seen = 0
+    for index, line in enumerate(lines):
+        prose = re.sub(r"https?://\S+", "", line)  # 報名連結這類網址行不算英文段落
+        visible = [c for c in prose if not c.isspace()]
+        letters = sum(c.isascii() and c.isalpha() for c in visible)
+        words = len(re.findall(r"[A-Za-z]{2,}", prose))
+        if cjk_seen >= 200 and words >= 8 and letters / max(1, len(visible)) > 0.6:
+            return "\n".join(lines[:index]).rstrip()
+        cjk_seen += sum("一" <= c <= "鿿" for c in visible)
+    return text
+
+
 def job_id_for(url):
     parts = urlsplit(url.strip())
     canonical = f"{parts.scheme.lower()}://{parts.netloc.lower()}{parts.path}" + (f"?{parts.query}" if parts.query else "")
@@ -229,6 +244,16 @@ class Handler(BaseHTTPRequestHandler):
         try:
             if path == "/api/health":
                 return self.send_json(200, {"ok": True, "port": PORT, "queue": work.qsize()})
+            if path == "/api/lookup":
+                # 面板打開公告頁時，用網址查這則做過沒有；做過就直接回進度（重點與影片）
+                query = parse_qs(parts.query)
+                url = (query.get("url") or [""])[0]
+                style = (query.get("style") or ["formal"])[0]
+                if not url or style not in STYLES:
+                    return self.send_json(400, {"error": "需要 url 和 style"})
+                job_id = job_id_for(url)
+                result = progress(job_id, style) if job_path(job_id).is_dir() else None
+                return self.send_json(200, result) if result else self.send_json(404, {"found": False, "job_id": job_id})
             match = re.fullmatch(r"/api/jobs/([0-9a-f]{12})", path)
             if match:
                 style = (parse_qs(parts.query).get("style") or ["formal"])[0]
@@ -307,6 +332,11 @@ class Handler(BaseHTTPRequestHandler):
             if not re.match(r"(https?://|outlook:[0-9a-f]{8,}$)", str(request["url"])):
                 raise ValueError("url 必須是 http(s) 網址或 outlook:<編號>")
             request["force"] = bool(request.get("force", False))
+            if str(request["url"]).startswith("outlook:"):
+                trimmed = chinese_part(str(request["body_text"]))
+                if trimmed != request["body_text"]:
+                    request["body_text_full"] = request["body_text"]
+                    request["body_text"] = trimmed
         except (ValueError, json.JSONDecodeError) as exc:
             return self.send_json(400, {"error": str(exc)})
 

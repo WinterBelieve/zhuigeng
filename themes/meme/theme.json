@@ -15,7 +15,8 @@
   "images": {
     "scholarship": "bg_scholarship.png",
     "course": "bg_course.png",
-    "graduation": "bg_graduation.png"
+    "graduation": "bg_graduation.png",
+    "general": "bg_general.png"
   },
   "character": {
     "opening": "char_opening.png",

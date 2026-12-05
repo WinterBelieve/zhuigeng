@@ -53,14 +53,68 @@ async function initialize() {
   elements.generateButton.addEventListener("click", generateVideo);
   elements.sampleState.addEventListener("change", () => showSampleState(elements.sampleState.value));
 
-  try {
-    state.sample = await loadSampleProgress();
-    renderProgress(state.sample);
-  } catch (error) {
-    renderError("範例資料讀取失敗", error);
+  // 後端有開：依目前分頁顯示（長庚公告頁才顯示重點）；後端沒開：才用範例資料展示。
+  if (await checkBackend()) {
+    await refreshForActiveTab();
+  } else {
+    try {
+      state.sample = await loadSampleProgress();
+      renderProgress(state.sample);
+    } catch (error) {
+      renderError("範例資料讀取失敗", error);
+    }
   }
+  chrome.tabs.onActivated.addListener(() => refreshForActiveTab());
+  chrome.tabs.onUpdated.addListener((tabId, info, tab) => {
+    if (tab.active && (info.status === "complete" || info.url)) refreshForActiveTab();
+  });
+}
 
-  await checkBackend();
+const CGU_PAGE = /^https:\/\/www\.cgu\.edu\.tw\//i;
+const OUTLOOK_PAGE = /^https:\/\/outlook\.(office|office365|live)\.com\//i;
+
+// 到了長庚公告頁才顯示重點：問後端這則做過沒有，做過就直接顯示重點與影片。
+async function refreshForActiveTab() {
+  if (state.busy || !state.backendAvailable) return;
+  let tab;
+  try {
+    [tab] = await chrome.tabs.query({ active: true, currentWindow: true });
+  } catch (error) {
+    return;
+  }
+  const url = tab?.url || "";
+  if (CGU_PAGE.test(url)) {
+    try {
+      const response = await fetchWithTimeout(
+        `${getBackendBaseUrl()}/api/lookup?url=${encodeURIComponent(url)}&style=${encodeURIComponent(state.style)}`, 3000);
+      if (response.ok) {
+        const progress = await response.json();
+        state.mode = "live";
+        state.sourceTab = { id: tab.id, windowId: tab.windowId, url };
+        renderProgress(progress);
+        if (progress.stage === "done") {
+          elements.statusMessage.textContent = `這則公告的${styleLabel(state.style)}已經做好，可以直接播放。`;
+        }
+        return;
+      }
+    } catch (error) {
+      // 查不到就當作還沒做過
+    }
+    showPageHint("這則公告還沒做過，按「產生短影音」開始。");
+  } else if (OUTLOOK_PAGE.test(url)) {
+    showPageHint("點開一封信後，按「產生短影音」。");
+  } else {
+    showPageHint("請打開長庚大學公告頁或 Outlook 信件。");
+  }
+}
+
+function showPageHint(message) {
+  state.mode = "live";
+  clearProgress();
+  renderFacts([]);
+  elements.videoSection.hidden = true;
+  elements.videoFrame.replaceChildren();
+  elements.statusMessage.textContent = message;
 }
 
 async function loadSampleProgress() {
@@ -94,6 +148,7 @@ function selectStyle(style) {
   elements.statusMessage.textContent = state.mode === "mock"
     ? `目前選擇${styleName}，範例重點仍可先查看。`
     : `目前選擇${styleName}，按「產生短影音」就會用這個風格產生。`;
+  refreshForActiveTab();  // 換風格時，這則公告這個風格如果做過就直接顯示
 }
 
 async function checkBackend({ showHint = true } = {}) {
