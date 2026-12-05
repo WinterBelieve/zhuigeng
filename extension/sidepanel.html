@@ -245,7 +245,7 @@
         color: #fff;
       }
 
-      .report-link {
+      .report-link, .play-link {
         display: block;
         width: min(100%, 230px);
         margin: 10px auto 0;
@@ -259,9 +259,9 @@
         font-weight: 600;
       }
 
-      .report-link:hover { text-decoration: underline; }
+      .report-link:hover, .play-link:hover { text-decoration: underline; }
 
-      .progress-card[hidden], .video-section[hidden], .report-link[hidden] { display: none; }
+      .progress-card[hidden], .video-section[hidden], .report-link[hidden], .play-link[hidden] { display: none; }
 
       .progress-title { margin: 0; font-weight: 700; }
 
@@ -347,6 +347,7 @@
         <section class="video-section" id="videoSection" aria-labelledby="videoHeading" hidden>
           <h2 class="section-heading" id="videoHeading">影片</h2>
           <div class="video-frame" id="videoFrame"></div>
+          <a class="play-link" id="playLink" target="_blank" rel="noopener noreferrer" hidden>在新分頁播放（可全螢幕）</a>
           <a class="report-link" id="reportLink" target="_blank" rel="noopener noreferrer" hidden>查看核對結果</a>
         </section>
 

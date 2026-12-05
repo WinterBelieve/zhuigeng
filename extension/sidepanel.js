@@ -42,6 +42,7 @@ async function initialize() {
   elements.videoSection = document.querySelector("#videoSection");
   elements.videoFrame = document.querySelector("#videoFrame");
   elements.reportLink = document.querySelector("#reportLink");
+  elements.playLink = document.querySelector("#playLink");
   elements.progressCard = document.querySelector("#progressCard");
   elements.progressTitle = document.querySelector("#progressTitle");
   elements.progressDetail = document.querySelector("#progressDetail");
@@ -477,8 +478,19 @@ function renderProgress(progress) {
     elements.videoSection.hidden = true;
     elements.videoFrame.replaceChildren();
   }
+  // 側邊面板裡的全螢幕不一定能用，另外給一個在新分頁播放的連結。
+  renderPlayLink(videoUrl ? resolveVideoUrl(videoUrl) : "");
   // 核對結果頁只在後端真的有給 report_url 時顯示（範例模式沒有）。
   renderReportLink(state.mode === "live" ? progress.report_url : "");
+}
+
+function renderPlayLink(src) {
+  elements.playLink.hidden = !src;
+  if (src) {
+    elements.playLink.href = src;
+  } else {
+    elements.playLink.removeAttribute("href");
+  }
 }
 
 function renderReportLink(reportUrl) {
@@ -626,6 +638,7 @@ function clearProgress() {
   elements.videoSection.hidden = true;
   elements.videoSection.dataset.ready = "false";
   elements.videoFrame.replaceChildren();
+  renderPlayLink("");
   renderReportLink("");
   elements.progressCard.hidden = true;
 }
