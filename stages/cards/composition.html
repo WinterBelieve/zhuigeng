@@ -1,0 +1,176 @@
+<!doctype html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="utf-8">
+  <title>追庚｜公告重點</title>
+  <style>
+    @font-face {
+      font-family: "Noto Sans TC";
+      src: url("assets/NotoSansTC.ttf") format("truetype");
+      font-style: normal;
+      font-weight: 100 900;
+      font-display: block;
+    }
+
+    :root {
+      $theme_css
+    }
+
+    *, *::before, *::after {
+      box-sizing: border-box;
+    }
+
+    html, body {
+      margin: 0;
+      overflow: hidden;
+      background-color: var(--background);
+      color: var(--text);
+      font-family: "Noto Sans TC", sans-serif;
+    }
+
+    #zhuigeng {
+      position: relative;
+      width: 1080px;
+      height: 1920px;
+      overflow: hidden;
+    }
+
+    .card {
+      position: absolute;
+      inset: 0;
+      background-color: var(--background);
+    }
+
+    .background {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+    }
+
+    .card:has(.background)::after {
+      content: "";
+      position: absolute;
+      inset: 0;
+      background: color-mix(in srgb, var(--background) 60%, transparent);
+    }
+
+    .character {
+      position: absolute;
+      z-index: 1;
+      right: 70px;
+      bottom: 110px;
+      width: 280px;
+      height: 360px;
+      object-fit: contain;
+    }
+
+    .scene-content {
+      position: relative;
+      z-index: 2;
+      display: grid;
+      align-content: start;
+      width: 100%;
+      height: 100%;
+      gap: 150px;
+      padding: 300px 70px 360px;
+    }
+
+    .main-content {
+      display: grid;
+      min-width: 0;
+      gap: 44px;
+    }
+
+    h1, p, blockquote {
+      margin: 0;
+      overflow-wrap: anywhere;
+    }
+
+    h1 {
+      justify-self: start;
+      max-width: 100%;
+      padding: 8px 50px 12px;
+      border-radius: 64px;
+      background-color: var(--accent);
+      color: var(--heading-text, var(--text));
+      font-size: var(--title-size);
+      font-weight: 750;
+      line-height: 1.15;
+    }
+
+    .description {
+      color: var(--quote-background);
+      font-size: var(--description-size);
+      line-height: 1.5;
+    }
+
+    .card:is([data-card-kind="opening"], [data-card-kind="closing"]) .description,
+    .quote-panel {
+      border-radius: 28px;
+      background-color: var(--quote-background);
+      color: var(--text);
+    }
+
+    .card:is([data-card-kind="opening"], [data-card-kind="closing"]) .description {
+      display: grid;
+      align-content: center;
+      min-height: 232px;
+      padding: 42px 50px;
+    }
+
+    .quote-panel {
+      display: grid;
+      grid-template-rows: 1fr auto;
+      gap: 28px;
+      min-height: 500px;
+      padding: 46px 50px 40px;
+    }
+
+    .quote {
+      align-self: center;
+      font-size: var(--quote-size);
+      font-weight: 700;
+      line-height: 1.35;
+      white-space: pre-wrap;
+      text-wrap: pretty;
+    }
+
+    .source {
+      color: color-mix(in srgb, var(--text) 72%, var(--quote-background));
+      font-size: calc(var(--description-size) * 0.84);
+      font-weight: 500;
+      line-height: 1.4;
+      text-align: end;
+    }
+
+    .caption {
+      display: grid;
+      align-content: center;
+      min-height: 230px;
+      padding: 42px 50px;
+      border-radius: 30px;
+      background-color: var(--subtitle-background, #141e2b);
+      color: var(--subtitle-text, #fff);
+      font-size: var(--caption-size);
+      font-weight: 600;
+      line-height: 1.4;
+      text-align: center;
+      white-space: pre-line;
+    }
+  </style>
+</head>
+<body>
+  <main id="zhuigeng" data-composition-id="zhuigeng" data-start="0" data-duration="$duration" data-width="1080" data-height="1920">
+    $cards
+    $audio
+  </main>
+  <script src="assets/gsap.min.js"></script>
+  <script>
+    window.__timelines = window.__timelines || {};
+    const tl = gsap.timeline({ paused: true });
+    window.__timelines["zhuigeng"] = tl;
+  </script>
+</body>
+</html>
