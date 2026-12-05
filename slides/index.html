@@ -336,6 +336,12 @@
   .fix-solve .sys-chip { flex: none; margin-top: 2px; background: #d5f0e6; border-color: #1f9d73; }
   .fix-solve p { margin: 0; font-size: 28px; line-height: 1.4; font-weight: 650; color: #40352c; text-align: start; line-break: strict; }
   .sys-icon.act-view { background: #7a55c9; }
+  /* 第 11 頁後續改善：條列，粗體開頭 */
+  .improve-list { margin: 0; padding-left: 1.35em; }
+  .improve-list li { margin: 0 0 16px; padding-left: 4px; font-size: 31px; line-height: 1.42; font-weight: 650; color: #40352c; line-break: strict; }
+  .improve-list li:last-child { margin-bottom: 0; }
+  .improve-list li::marker { font-weight: 900; color: #2f65d9; }
+  .improve-list strong { font-weight: 900; color: #2b2118; background: linear-gradient(transparent 62%, rgba(242,209,84,.7) 62%); }
   /* 字級放大：投影時最小的內文也要看得清楚（約 28px 以上） */
   .wire-caption { font-size: 30px; }
   .flow-wire .wire-card p { font-size: 30px; }
@@ -642,7 +648,13 @@
       </article>
       <article class="wire-card">
         <div class="wire-card-head"><h3>後續改善</h3></div>
-        <p>開放隊員錄製自己的聲音；加入字卡動畫與逐句字幕特效；擴充更多公告類型與學校網站，並把答案表擴大成固定的測試集。</p>
+        <ol class="improve-list">
+          <li><strong>跨使用者共用影片</strong>：後端部署到學校伺服器，同一則公告做過一次，其他同學打開就直接播放（個人信件不共用）。</li>
+          <li><strong>後台自動生成</strong>：定時讀取學校公告列表，新公告一出現就先做好兩種風格，學生不必等待。</li>
+          <li><strong>AI 助理整理資訊</strong>：彙整多則公告的截止日與資格，列出「本週到期」「我可能符合」並提醒。</li>
+          <li><strong>資格完整呈現</strong>：資格有多項時完整列出，答案表擴大成固定的測試集持續核對。</li>
+          <li><strong>聲音與畫面</strong>：開放隊員授權錄製自己的聲音，加入字卡動畫與逐句字幕。</li>
+        </ol>
       </article>
     </div>
   </section>
