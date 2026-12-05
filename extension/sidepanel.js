@@ -1,6 +1,6 @@
 const EXTENSION_CONFIG = Object.freeze({
   backendHost: "127.0.0.1",
-  backendPort: null,
+  backendPort: 8765,
   sampleProgressUrls: Object.freeze({
     initial: "sample/progress-initial.json",
     working: "sample/progress-working.json",
@@ -16,7 +16,9 @@ const state = {
   style: "meme",
   sample: null,
   activeJob: null,
-  pollTimer: null
+  pollTimer: null,
+  backendOnline: false,
+  announcementTabId: null
 };
 
 const elements = {};
@@ -91,9 +93,12 @@ async function checkBackend() {
   try {
     const response = await fetchWithTimeout(`${backendUrl}/api/health`, 1200);
     if (!response.ok) throw new Error(`HTTP ${response.status}`);
+    state.backendOnline = true;
     elements.connectionDot.classList.add("online");
     elements.connectionText.textContent = "後端已連線";
   } catch (error) {
+    state.backendOnline = false;
+    elements.connectionDot.classList.remove("online");
     elements.connectionText.textContent = "展示模式";
   }
 }
@@ -104,7 +109,10 @@ async function generateVideo() {
   elements.statusMessage.textContent = "正在讀取目前公告頁…";
 
   try {
-    if (!getBackendBaseUrl()) {
+    // 只有連不到後端時才用範例展示；連上後端之後出錯要顯示錯誤，不能拿範例資料充當結果。
+    await checkBackend();
+    if (!state.backendOnline) {
+      elements.statusMessage.textContent = "本機後端沒有回應，先用範例展示。請確認後端已在 127.0.0.1:8765 啟動。";
       await runSampleDemo();
       return;
     }
@@ -121,11 +129,17 @@ async function generateVideo() {
     if (!job.job_id) throw new Error("後端沒有回傳 job_id");
     state.activeJob = job.job_id;
     elements.statusMessage.textContent = "已送出公告，等待處理結果…";
-    await pollJob(job.job_id);
+    const final = await pollJob(job.job_id);
+    elements.statusMessage.textContent = final.stage === "done" ? "影片已完成，可以按影片控制列播放。" : "處理失敗，請看下方訊息。";
   } catch (error) {
-    elements.statusMessage.textContent = "本機後端尚未啟動，先保留範例結果供展示。";
-    if (state.sample) renderProgress(state.sample);
-    renderProgressMessage("展示模式", "可以先查看截止日、資格與出處。啟動後端後再按一次產生短影音。", false);
+    if (state.backendOnline) {
+      elements.statusMessage.textContent = "處理時發生錯誤，沒有產生結果。";
+      renderProgressMessage("error", `錯誤：${error.message}`, true);
+    } else {
+      elements.statusMessage.textContent = "本機後端沒有回應，先用範例展示。";
+      if (state.sample) renderProgress(state.sample);
+      renderProgressMessage("展示模式", "可以先查看截止日、資格與出處。啟動後端後再按一次產生短影音。", false);
+    }
   } finally {
     setBusy(false);
   }
@@ -159,22 +173,39 @@ async function collectAnnouncement() {
   const [tab] = await chrome.tabs.query({ active: true, currentWindow: true });
   if (!tab || typeof tab.id !== "number") throw new Error("找不到目前分頁");
 
+  state.announcementTabId = tab.id;
+
   const [result] = await chrome.scripting.executeScript({
     target: { tabId: tab.id },
-    func: () => ({
-      url: location.href,
-      title: document.title,
-      body_text: document.body?.innerText || "",
-      attachments: Array.from(document.querySelectorAll("a[href]"))
-        .map((link) => ({ name: (link.textContent || link.href).trim(), url: link.href }))
-        .filter((link) => /\.pdf(?:$|[?#])/i.test(link.url))
-    })
+    func: () => {
+      // 長庚公告頁的本文在 #main_content，標題在 .title h2；附件網址是 /ServerFile/Get/<代碼>，網址裡沒有 .pdf。
+      const main = document.querySelector("#main_content") || document.querySelector("main") || document.body;
+      const heading = document.querySelector("#main_content .title h2");
+      const title = (heading?.innerText || document.title || "").trim();
+      const seenUrls = new Set();
+      const usedNames = new Map();
+      const attachments = [];
+      for (const link of main.querySelectorAll("a[href]")) {
+        const text = (link.textContent || "").replace(/\s+/g, " ").trim();
+        const looksLikeFile = /ServerFile\/Get\//i.test(link.href)
+          || /\.pdf(?:$|[?#])/i.test(link.href) || /\.pdf\b/i.test(text);
+        if (!looksLikeFile || seenUrls.has(link.href)) continue;
+        seenUrls.add(link.href);
+        let name = text.replace(/^PDF\s+/i, "").replace(/\s*\([\d.]+\s*[KMG]?B?\)\s*$/i, "") || link.href;
+        const count = (usedNames.get(name) || 0) + 1;
+        usedNames.set(name, count);
+        if (count > 1) name = `${name} (${count})`;   // read 段遇到重名會整個失敗
+        attachments.push({ name, url: link.href });
+      }
+      return { url: location.href, title, body_text: main.innerText || "", attachments };
+    }
   });
   return result.result;
 }
 
 async function pollJob(jobId) {
-  const poll = async () => {
+  // 每 1.5 秒查一次，直到完成或失敗；任何一次查詢出錯都往上丟，由 generateVideo 顯示錯誤。
+  while (true) {
     const response = await fetchWithTimeout(
       `${getBackendBaseUrl()}/api/jobs/${encodeURIComponent(jobId)}?style=${encodeURIComponent(state.style)}`,
       5000
@@ -182,10 +213,9 @@ async function pollJob(jobId) {
     if (!response.ok) throw new Error(`HTTP ${response.status}`);
     const progress = await response.json();
     renderProgress(progress);
-    if (progress.stage === "done" || progress.stage === "error") return;
-    state.pollTimer = window.setTimeout(poll, POLL_INTERVAL_MS);
-  };
-  await poll();
+    if (progress.stage === "done" || progress.stage === "error") return progress;
+    await wait(POLL_INTERVAL_MS);
+  }
 }
 
 function renderProgress(progress) {
@@ -244,12 +274,20 @@ function renderFacts(facts) {
 
     const sourceUrl = fact.source_url || state.sample?.source_url;
     if (sourceUrl) {
+      const page = Number(fact.page) || 0;
       const link = document.createElement("a");
       link.className = "source-link";
-      link.href = sourceUrl;
+      // 附件：網址加 #page=頁碼（AGENTS.md 第 8 節）；內文：切回公告分頁。
+      link.href = page > 0 && !/#page=\d+/.test(sourceUrl) ? `${sourceUrl.split("#")[0]}#page=${page}` : sourceUrl;
       link.target = "_blank";
       link.rel = "noopener noreferrer";
-      link.textContent = "跳回原文";
+      link.textContent = page > 0 ? `跳回原文（附件第 ${page} 頁）` : "跳回原文";
+      link.addEventListener("click", (event) => {
+        if (page > 0 || state.announcementTabId === null) return;
+        event.preventDefault();
+        chrome.tabs.update(state.announcementTabId, { active: true })
+          .catch(() => chrome.tabs.create({ url: link.href }));
+      });
       meta.append(link);
     }
 
@@ -314,7 +352,7 @@ function setBusy(isBusy) {
 
 function renderError(title, error) {
   elements.statusMessage.textContent = `${title}，${error.message}`;
-  renderProgressMessage("error", "請確認 extension/sample/ 內的範例檔案存在。", true);
+  renderProgressMessage("error", "範例資料讀取失敗，請確認 extension/sample/ 內的範例檔案存在。", true);
 }
 
 function stageLabel(stage) {
@@ -362,9 +400,9 @@ function factOriginLabel(origin) {
 }
 
 function formatSource(fact) {
-  const source = fact.source || "公告內文";
-  if (Number(fact.page) > 0) return `出處：${source}第 ${fact.page} 頁`;
-  return `出處：${source}`;
+  const source = fact.source || "內文";
+  if (Number(fact.page) > 0) return `出處：附件「${source}」第 ${fact.page} 頁`;
+  return "出處：內文";
 }
 
 function getBackendBaseUrl() {
