@@ -293,7 +293,12 @@
     word-break: normal;
   }
   /* 第 2 頁系統圖：左欄瀏覽器、右邊本機後端，流程走 U 字形（上排往右、下排往左） */
-  .sys-map { position: relative; height: 660px; margin: 0 38px; }
+  .sys-map { position: relative; height: 690px; margin: 0 38px; }
+  .sys-asset { position: absolute; left: 418px; top: 304px; width: 771px; height: 48px; box-sizing: border-box; display: flex; align-items: center; gap: 12px;
+    padding: 0 18px 0 8px; background: #f1eafb; border: 3px dashed #7a55c9; border-radius: 999px; font-size: 21px; font-weight: 700; color: #2b2118; white-space: nowrap; }
+  .sys-asset .sys-icon { width: 34px; height: 34px; }
+  .sys-asset .sys-icon svg { width: 20px; height: 20px; }
+  .sys-asset strong { font-weight: 900; }
   .sys-zone { position: absolute; top: 0; bottom: 0; border: 3px dashed #b68b56; border-radius: 22px; background: rgba(255,249,233,.38); }
   .sys-zone.browser { left: 0; width: 360px; }
   .sys-zone.backend { left: 400px; right: 0; }
@@ -320,6 +325,7 @@
   .sys-arrows { position: absolute; inset: 0; width: 100%; height: 100%; pointer-events: none; overflow: visible; }
   .sys-arrows .flow { fill: none; stroke: #b68b56; stroke-width: 6; stroke-linecap: round; }
   .sys-arrows marker path { fill: #b68b56; stroke: none; }
+  .sys-arrows .flow.asset { stroke: #7a55c9; }
   /* 第 8 頁問題與解法：和第 2 頁同一套圖卡（圖示、編號、分類），上半是問題、下半是解法 */
   .fix-map { display: grid; grid-template-columns: repeat(3, 1fr); gap: 30px 34px; margin: 6px 38px 0; }
   .fix-tile { display: flex; flex-direction: column; gap: 12px; min-height: 362px; padding: 20px 22px 22px; box-sizing: border-box;
@@ -389,15 +395,16 @@
     <div class="sys-map">
       <div class="sys-zone browser"><span class="sys-zone-label">Chrome 擴充功能</span></div>
       <div class="sys-zone backend"><span class="sys-zone-label">本機後端 127.0.0.1:8765：排隊、回報進度、做過的直接沿用</span></div>
-      <svg class="sys-arrows" viewBox="0 0 1628 660" aria-hidden="true">
-        <defs><marker id="sysArrow" viewBox="0 0 10 10" refX="7" refY="5" markerWidth="4.2" markerHeight="4.2" orient="auto"><path d="M0,0 L10,5 L0,10 z"/></marker></defs>
+      <svg class="sys-arrows" viewBox="0 0 1628 690" aria-hidden="true">
+        <defs><marker id="sysArrow" viewBox="0 0 10 10" refX="7" refY="5" markerWidth="4.2" markerHeight="4.2" orient="auto"><path d="M0,0 L10,5 L0,10 z"/></marker><marker id="sysArrowAsset" viewBox="0 0 10 10" refX="7" refY="5" markerWidth="4.2" markerHeight="4.2" orient="auto"><path d="M0,0 L10,5 L0,10 z" style="fill:#7a55c9"/></marker></defs>
         <path class="flow" d="M350,165 H406" marker-end="url(#sysArrow)"/>
         <path class="flow" d="M774,165 H827" marker-end="url(#sysArrow)"/>
         <path class="flow" d="M1195,165 H1248" marker-end="url(#sysArrow)"/>
-        <path class="flow" d="M1435,306 V350" marker-end="url(#sysArrow)"/>
-        <path class="flow" d="M1254,497 H1201" marker-end="url(#sysArrow)"/>
-        <path class="flow" d="M833,497 H780" marker-end="url(#sysArrow)"/>
-        <path class="flow" d="M412,497 H356" marker-end="url(#sysArrow)"/>
+        <path class="flow" d="M1435,306 V380" marker-end="url(#sysArrow)"/>
+        <path class="flow" d="M1254,527 H1201" marker-end="url(#sysArrow)"/>
+        <path class="flow asset" d="M1014,354 V380" marker-end="url(#sysArrowAsset)"/>
+        <path class="flow" d="M833,527 H780" marker-end="url(#sysArrow)"/>
+        <path class="flow" d="M412,527 H356" marker-end="url(#sysArrow)"/>
       </svg>
 
       <article class="sys-card in-browser" style="left:16px;top:30px">
@@ -421,22 +428,23 @@
         <div class="sys-chips"><span class="sys-chip act-ai">AI・AIR 平台</span><span class="sys-chip act-code">程式換原文</span></div>
       </article>
 
-      <article class="sys-card" style="left:1260px;top:362px">
+      <article class="sys-card" style="left:1260px;top:392px">
         <header><span class="sys-icon act-gpu"><svg viewBox="0 0 24 24"><path d="M4 10v4M8 7v10M12 4v16M16 8v8M20 11v2"/></svg></span><div><span class="sys-num">05 · voice</span><h3>合成語音</h3></div></header>
         <p>BreezyVoice 常駐顯卡，一句一句合成並量長度</p>
         <div class="sys-chips"><span class="sys-chip act-gpu">本機模型・RTX 4080</span></div>
       </article>
-      <article class="sys-card" style="left:839px;top:362px">
+      <div class="sys-asset"><span class="sys-icon act-view"><svg viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="14" rx="2"/><circle cx="9" cy="10" r="1.6"/><path d="M4 18l5-5 4 4 3-3 4 4"/></svg></span><span><strong>風格素材</strong>：正經版、迷因版背景與角色圖，組員用 Codex、ChatGPT 生成</span></div>
+      <article class="sys-card" style="left:839px;top:392px">
         <header><span class="sys-icon act-code"><svg viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="M10 9.5v5l4.5-2.5z"/></svg></span><div><span class="sys-num">06 · cards＋render</span><h3>字卡與影片</h3></div></header>
         <p>HyperFrames 排字卡、原文框、出處，輸出直式 MP4</p>
         <div class="sys-chips"><span class="sys-chip act-code">程式</span></div>
       </article>
-      <article class="sys-card" style="left:418px;top:362px">
+      <article class="sys-card" style="left:418px;top:392px">
         <header><span class="sys-icon act-code"><svg viewBox="0 0 24 24"><path d="M12 3l7 3v6c0 4.5-3 7.5-7 9-4-1.5-7-4.5-7-9V6z"/><path d="M9 12l2 2 4-4.5"/></svg></span><div><span class="sys-num">07 · transcribe＋check</span><h3>驗證</h3></div></header>
         <p>旁白轉回文字算分數，重點和答案表逐項核對</p>
         <div class="sys-chips"><span class="sys-chip act-ai">AI・語音轉文字</span><span class="sys-chip act-code">程式核對</span></div>
       </article>
-      <article class="sys-card in-browser" style="left:16px;top:362px">
+      <article class="sys-card in-browser" style="left:16px;top:392px">
         <header><span class="sys-icon act-ext"><svg viewBox="0 0 24 24"><path d="M9 14l-4-4 4-4"/><path d="M5 10h9a5 5 0 010 10h-3"/></svg></span><div><span class="sys-num">08</span><h3>播放與查證</h3></div></header>
         <p>面板播放影片、看核對結果，一鍵跳回原文</p>
         <div class="sys-chips"><span class="sys-chip act-ext">擴充功能</span></div>
