@@ -117,6 +117,8 @@ def fill(template, facts_by_id):
             raise ScriptError(f"台詞用了不存在或未驗證的代號 {{{m.group(1)}}}")
         return facts_by_id[m.group(1)]["text"]
     text = CODE.sub(sub, template)
+    # 原文以句號結尾、句型又在代號後加句號時，只留一個（原文那個保留，原句仍一字不改）
+    text = re.sub(r"([。！？!?])[。！？!?]+", r"\1", text)
     if text and text[-1] not in "。！？!?…":
         text += "。"
     return text
