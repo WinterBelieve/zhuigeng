@@ -342,6 +342,19 @@
   .improve-list li:last-child { margin-bottom: 0; }
   .improve-list li::marker { font-weight: 900; color: #2f65d9; }
   .improve-list strong { font-weight: 900; color: #2b2118; background: linear-gradient(transparent 62%, rgba(242,209,84,.7) 62%); }
+  /* 第 7 頁製作過程：和第 2 頁同一套圖卡，上排往右、轉到下排再往右；標籤是階段 */
+  .proc-map { position: relative; height: 616px; margin: 4px 38px 0; }
+  .proc-card { position: absolute; width: 371px; height: 272px; padding: 20px 22px; box-sizing: border-box; display: flex; flex-direction: column; gap: 8px;
+    background: #fffaf0; border: 3px solid #765d43; border-radius: 18px 14px 20px 15px; box-shadow: 7px 8px 0 rgba(101,73,45,.10); }
+  .proc-card header { display: flex; align-items: center; gap: 12px; }
+  .proc-time { display: block; font-size: 30px; line-height: 1.05; font-weight: 900; color: #2f65d9; letter-spacing: 1px; }
+  .proc-card h3 { margin: 2px 0 0; font-size: 29px; line-height: 1.12; font-weight: 900; color: #40352c; }
+  .proc-card p { margin: 0; flex: 1; font-size: 26px; line-height: 1.38; font-weight: 650; color: #40352c; line-break: strict; }
+  .sys-icon.ph-prep { background: #2f65d9; } .sys-chip.ph-prep { background: #dce6fb; border-color: #2f65d9; }
+  .sys-icon.ph-dev { background: #e0663a; } .sys-chip.ph-dev { background: #fbe0d3; border-color: #e0663a; }
+  .sys-icon.ph-sync { background: #765d43; } .sys-chip.ph-sync { background: #efe4d2; border-color: #765d43; }
+  .sys-icon.ph-test { background: #1f9d73; } .sys-chip.ph-test { background: #d5f0e6; border-color: #1f9d73; }
+  .sys-icon.ph-ship { background: #7a55c9; } .sys-chip.ph-ship { background: #ece3fa; border-color: #7a55c9; }
   /* 字級放大：投影時最小的內文也要看得清楚（約 28px 以上） */
   .wire-caption { font-size: 30px; }
   .flow-wire .wire-card p { font-size: 30px; }
@@ -542,15 +555,57 @@
   <section class="slide wire-slide">
     <div class="series-tag">追庚・成果報告</div>
     <h2><span class="wire-num">7</span> 製作過程</h2>
-    <div class="timeline">
-      <div class="tl-item"><span class="tl-time">09:00</span><div class="tl-card"><p>全隊確認資料格式；確認 AIR 金鑰與 16 個模型可用</p></div></div>
-      <div class="tl-item"><span class="tl-time">09:40</span><div class="tl-card"><p>三則公告的答案表與範例資料夾完成，逐句確認出現在標示頁</p></div></div>
-      <div class="tl-item"><span class="tl-time">10:30</span><div class="tl-card"><p>讀公告與 PDF 附件、面板雛形、字卡版面合進主線</p></div></div>
-      <div class="tl-item"><span class="tl-time">11:00</span><div class="tl-card"><p>找重點與核對完成；台詞 AI 版通過檢查；決定用 BreezyVoice</p></div></div>
-      <div class="tl-item"><span class="tl-time">11:40</span><div class="tl-card"><p>第一支有聲影片完成；接著做完三則公告、兩種風格共 6 支</p></div></div>
-      <div class="tl-item"><span class="tl-time">12:00</span><div class="tl-card"><p>本機後端接上面板；語音轉文字評分；Outlook 讀信</p></div></div>
-      <div class="tl-item"><span class="tl-time">12:30</span><div class="tl-card"><p>Outlook 信件實測：補上標題與結尾聯絡窗口，項目符號不再念出來</p></div></div>
-      <div class="tl-item"><span class="tl-time">14:00</span><div class="tl-card"><p>全部功能完成並推上主線，凍結功能，全面檢查簡報</p></div></div>
+    <div class="proc-map">
+      <svg class="sys-arrows" viewBox="0 0 1628 616" aria-hidden="true">
+        <defs><marker id="procArrow" viewBox="0 0 10 10" refX="7" refY="5" markerWidth="4.2" markerHeight="4.2" orient="auto"><path d="M0,0 L10,5 L0,10 z"/></marker></defs>
+        <path class="flow" d="M377,136 H409" marker-end="url(#procArrow)"/>
+        <path class="flow" d="M796,136 H828" marker-end="url(#procArrow)"/>
+        <path class="flow" d="M1215,136 H1247" marker-end="url(#procArrow)"/>
+        <path class="flow" d="M377,480 H409" marker-end="url(#procArrow)"/>
+        <path class="flow" d="M796,480 H828" marker-end="url(#procArrow)"/>
+        <path class="flow" d="M1215,480 H1247" marker-end="url(#procArrow)"/>
+        <path class="flow" d="M1442,278 V308 H185 V330" marker-end="url(#procArrow)"/>
+      </svg>
+      <article class="proc-card" style="left:0px;top:0px">
+        <header><span class="sys-icon ph-prep"><svg viewBox="0 0 24 24"><circle cx="9" cy="8" r="3"/><circle cx="17" cy="9" r="2.5"/><path d="M3 19c0-3.3 2.7-5 6-5s6 1.7 6 5M15 14.5c2.8 0 5 1.5 5 4.5"/></svg></span><div><span class="proc-time">09:00</span><h3>開工對齊</h3></div></header>
+        <p>全隊確認資料格式；確認 AIR 金鑰與 16 個模型可用</p>
+        <div class="sys-chips"><span class="sys-chip ph-prep">準備</span></div>
+      </article>
+      <article class="proc-card" style="left:419px;top:0px">
+        <header><span class="sys-icon ph-prep"><svg viewBox="0 0 24 24"><rect x="4" y="3" width="16" height="18" rx="2"/><path d="M7.5 8l1.5 1.5L11.5 7M7.5 14l1.5 1.5 2.5-2.5M14 8.5h3M14 14.5h3"/></svg></span><div><span class="proc-time">09:40</span><h3>答案表與範例</h3></div></header>
+        <p>三則公告的答案表與範例資料夾完成，逐句確認出處</p>
+        <div class="sys-chips"><span class="sys-chip ph-prep">準備</span></div>
+      </article>
+      <article class="proc-card" style="left:838px;top:0px">
+        <header><span class="sys-icon ph-sync"><svg viewBox="0 0 24 24"><circle cx="6" cy="5" r="2"/><circle cx="6" cy="19" r="2"/><circle cx="18" cy="12" r="2"/><path d="M6 7v10M6 7c0 3 3 5 10 5"/></svg></span><div><span class="proc-time">10:30</span><h3>同步點 1</h3></div></header>
+        <p>讀公告與 PDF 附件、面板雛形、字卡版面合進主線</p>
+        <div class="sys-chips"><span class="sys-chip ph-sync">整合</span></div>
+      </article>
+      <article class="proc-card" style="left:1257px;top:0px">
+        <header><span class="sys-icon ph-dev"><svg viewBox="0 0 24 24"><circle cx="10.5" cy="10.5" r="6"/><path d="M15 15l5 5M8 10.5l2 2 3-3.5"/></svg></span><div><span class="proc-time">11:00</span><h3>重點與語音</h3></div></header>
+        <p>找重點與核對完成；AI 台詞通過檢查；決定用 BreezyVoice</p>
+        <div class="sys-chips"><span class="sys-chip ph-dev">開發</span></div>
+      </article>
+      <article class="proc-card" style="left:0px;top:344px">
+        <header><span class="sys-icon ph-dev"><svg viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="M10 9.5v5l4.5-2.5z"/></svg></span><div><span class="proc-time">11:40</span><h3>第一支影片</h3></div></header>
+        <p>第一支有聲影片完成，接著做完三則公告、兩種風格共 6 支</p>
+        <div class="sys-chips"><span class="sys-chip ph-dev">開發</span></div>
+      </article>
+      <article class="proc-card" style="left:419px;top:344px">
+        <header><span class="sys-icon ph-sync"><svg viewBox="0 0 24 24"><path d="M10 14a4 4 0 0 0 5.7 0l3-3a4 4 0 0 0-5.7-5.7l-1 1"/><path d="M14 10a4 4 0 0 0-5.7 0l-3 3a4 4 0 0 0 5.7 5.7l1-1"/></svg></span><div><span class="proc-time">12:00</span><h3>同步點 2</h3></div></header>
+        <p>本機後端接上面板；語音轉文字評分；Outlook 讀信</p>
+        <div class="sys-chips"><span class="sys-chip ph-sync">整合</span></div>
+      </article>
+      <article class="proc-card" style="left:838px;top:344px">
+        <header><span class="sys-icon ph-test"><svg viewBox="0 0 24 24"><path d="M12 3l7 3v6c0 4.5-3 7.5-7 9-4-1.5-7-4.5-7-9V6z"/><path d="M9 12l2 2 4-4.5"/></svg></span><div><span class="proc-time">12:30–14:00</span><h3>實測與修正</h3></div></header>
+        <p>Outlook 信件與全流程實測；修正核對判定、字卡排版、角色去背</p>
+        <div class="sys-chips"><span class="sys-chip ph-test">實測</span></div>
+      </article>
+      <article class="proc-card" style="left:1257px;top:344px">
+        <header><span class="sys-icon ph-ship"><svg viewBox="0 0 24 24"><path d="M5 21V4M5 4h11l-2 4 2 4H5"/></svg></span><div><span class="proc-time">14:40</span><h3>完成與繳交</h3></div></header>
+        <p>全部功能完成，final 版推上 GitHub 並繳交；簡報定稿</p>
+        <div class="sys-chips"><span class="sys-chip ph-ship">交件</span></div>
+      </article>
     </div>
     <p class="wire-caption">每位隊員在自己的分支開發，隊長在同步點合併進主線並在主機上整條跑一次。</p>
   </section>
