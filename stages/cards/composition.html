@@ -38,6 +38,10 @@
     .card {
       position: absolute;
       inset: 0;
+      display: grid;
+      grid-template-rows: auto minmax(0, 1fr) auto;
+      gap: 44px;
+      padding: 300px 70px 160px;
       background-color: var(--background);
     }
 
@@ -56,30 +60,37 @@
       background: color-mix(in srgb, var(--background) 60%, transparent);
     }
 
+    .card:has(.character)::after {
+      background: color-mix(in srgb, var(--background) 16%, transparent);
+    }
+
     .character {
-      position: absolute;
+      position: relative;
       z-index: 1;
-      right: 70px;
-      bottom: 110px;
-      width: 280px;
-      height: 360px;
+      grid-row: 2;
+      align-self: end;
+      justify-self: start;
+      width: 540px;
+      max-width: 100%;
+      height: 100%;
+      min-height: 0;
+      max-height: 660px;
       object-fit: contain;
+      object-position: left bottom;
     }
 
     .scene-content {
-      position: relative;
-      z-index: 2;
-      display: grid;
-      align-content: start;
-      width: 100%;
-      height: 100%;
-      gap: 150px;
-      padding: 300px 70px 360px;
+      display: contents;
     }
 
     .main-content {
+      position: relative;
+      z-index: 2;
+      grid-row: 1;
+      align-self: start;
       display: grid;
       min-width: 0;
+      min-height: 0;
       gap: 44px;
     }
 
@@ -104,6 +115,13 @@
       color: var(--quote-background);
       font-size: var(--description-size);
       line-height: 1.5;
+    }
+
+    .card:is([data-card-kind="deadline"], [data-card-kind="eligibility"]) .description {
+      padding: 18px 26px;
+      border-radius: 18px;
+      background-color: var(--subtitle-background, #141e2b);
+      color: var(--subtitle-text, #fff);
     }
 
     .card:is([data-card-kind="opening"], [data-card-kind="closing"]) .description,
@@ -134,7 +152,11 @@
       font-weight: 700;
       line-height: 1.35;
       white-space: pre-wrap;
-      text-wrap: pretty;
+      text-wrap: balance;
+    }
+
+    .keep-together {
+      white-space: nowrap;
     }
 
     .source {
@@ -146,6 +168,9 @@
     }
 
     .caption {
+      position: relative;
+      z-index: 2;
+      grid-row: 3;
       display: grid;
       align-content: center;
       min-height: 230px;

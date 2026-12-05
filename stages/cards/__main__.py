@@ -264,6 +264,11 @@ def card_html(card, number, interval, sizes, images):
     if quote:
         quote_size = fitted_size(quote, quote_size, 770, 590)
     quotation = tag("blockquote", quote, css_class="quote", size=quote_size)
+    quotation = re.sub(
+        r"(?:[0-9０-９]+年)?[0-9０-９]+月[0-9０-９]+日|[（(](?:星期[一二三四五六日天]|含)[）)]|[0-9０-９]+[％%]",
+        r'<span class="keep-together">\g<0></span>',
+        quotation,
+    )
     source = tag("p", page, css_class="source")
     quote_panel = f'<div class="quote-panel">{quotation}{source}</div>' if quote else ""
     caption_size = fitted_size(caption, sizes["caption"], 790, 315)
