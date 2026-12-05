@@ -84,6 +84,8 @@ def to_spoken(text):
     s = re.sub(r"\d{1,3}(?:,\d{3})+(?:\.\d+)?|\d+\.\d+|\d+", lambda m: _decimal(m.group(0)), s)
     s = s.replace("~", "到").replace("/", "、")
     s = re.sub(r"[()\[\]{}（）【】「」『』〔〕《》<>]", "", s)
+    # 星期幾後面直接接時間時補逗號：「星期三十七點」會被聽成「星期三十七」或「三十七點」
+    s = re.sub(rf"(星期[{WEEKDAYS}])(?=[零一二兩三四五六七八九十]|上午|下午|中午|晚上|早上|凌晨)", r"\1，", s)
     s = s.translate(str.maketrans({",": "，", ";": "；", ":": "：", "!": "！", "?": "？"}))
     s = re.sub(r"([，。、；：！？])\1+", r"\1", s)
     return s
