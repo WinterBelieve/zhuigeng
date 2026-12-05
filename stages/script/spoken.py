@@ -72,6 +72,8 @@ def _time(h, mi):
 def to_spoken(text):
     s = unicodedata.normalize("NFKC", text)
     s = re.sub(r"\s+", "", s)
+    s = re.sub(r"[○●◎•◆◇■□▪・※]", "", s)  # 項目符號不念
+    s = re.sub(r"(^|[，。：；、,])\d{1,2}[.、)）](?!\d)", r"\1", s)  # 句首編號（3.）不念
     # weekday in brackets right after a date: 115/12/11(五) -> ...星期五
     s = re.sub(rf"(?<=[\d日])\(([{WEEKDAYS}])\)", lambda m: "星期" + m.group(1), s)
     s = re.sub(r"(\d{2,4})/(\d{1,2})/(\d{1,2})", lambda m: _date(*m.groups()), s)

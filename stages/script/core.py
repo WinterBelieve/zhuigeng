@@ -55,6 +55,23 @@ def category(title, facts_doc):
     return "general"  # 不屬於上面三類（例如活動公告、Outlook 信件）就用一般公告的背景
 
 
+ELIG_WORDS = re.compile(r"資格|須|需|應|限|符合|具|年級|學生|成績|以上|以內|不得")
+CONTACT_LINE = re.compile(r"承辦|聯絡|分機|洽詢|如有疑問|經辦|(?:信箱|[Ee]-?mail|電話)\s*[:：]|[\w.+-]+@[\w-]+\.[\w.]+")
+
+
+def find_contact(document):
+    """從原文找聯絡窗口（承辦人、分機、信箱…），照原文回傳（文字, 出處）；找不到回 None。"""
+    for page in document.get("pages", []):
+        lines = [l.strip() for l in (page.get("text") or "").splitlines()]
+        for i, line in enumerate(lines):
+            if line and CONTACT_LINE.search(line):
+                picked = [l for l in lines[i:i + 3] if l and (CONTACT_LINE.search(l) or len(l) <= 20)]
+                text = "　".join(picked)[:120]
+                label = "內文" if page.get("page", 0) == 0 else f"附件第 {page['page']} 頁"
+                return text, label
+    return None
+
+
 DATE_IN_TITLE = re.compile(r"\d{2,3}年\d{1,2}月\d{1,2}日|\d{1,4}/\d{1,2}(?:/\d{1,2})?|\d{1,2}月\d{1,2}日")
 
 
@@ -105,7 +122,8 @@ def pick(facts_doc):
     deadline = (by_type.get("deadline") or [None])[0]
     elig_all = by_type.get("eligibility") or []
     # 台詞只講重點：資格選最短的那一條；原文寫了金額才多念一句金額（應備文件不念，原文仍在面板與核對報告裡）
-    eligibility = min(elig_all, key=lambda f: len(f["text"])) if elig_all else None
+    # 優先選像資格條件的句子（有「資格、須、限、符合…」），同分再選短的
+    eligibility = min(elig_all, key=lambda f: (-len(ELIG_WORDS.findall(f["text"])), len(f["text"]))) if elig_all else None
     extra = (by_type.get("amount") or [None])[0]
     skipped = [f["id"] for f in facts_doc["facts"] if f.get("verified") is not True]
     return {"deadline": deadline, "eligibility": eligibility, "extra": extra, "skipped_unverified": skipped}

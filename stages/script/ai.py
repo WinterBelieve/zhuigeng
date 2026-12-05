@@ -13,6 +13,7 @@ from . import core
 
 BASE_URL = "https://air.cgu.edu.tw/mercuryapi/v1"
 DEFAULT_MODEL = "gpt-6.2-sol"
+FALLBACK_MODELS = ["gpt-6-sol", "gpt-6.1-sol"]
 TIMEOUT = 90
 LEAD_MAX = 12  # 代號以外的字數上限：台詞只講重點
 
@@ -140,7 +141,16 @@ def build_ai(style, title, facts_doc, log):
     messages = [{"role": "user", "content": prompt(style, title, chosen, required)}]
     last = []
     for attempt in (1, 2):
-        out = call(messages, model)
+        out = None
+        for candidate in [model] + [m for m in FALLBACK_MODELS if m != model]:
+            try:
+                out = call(messages, candidate)
+                model = candidate
+                break
+            except AIError as e:  # AIR 偶爾一直回空白：換下一個模型
+                log(f"{candidate} 沒有回應：{e}")
+        if out is None:
+            raise AIError("所有模型都沒有回應")
         last = validate(out, required, counts, facts_by_id)
         if not last:
             log(f"AI 版通過檢查（模型 {model}，第 {attempt} 次）")

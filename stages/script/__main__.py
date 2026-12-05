@@ -45,7 +45,10 @@ def main(argv=None):
         facts_doc = read_json(job / "facts.json")
         document = read_json(job / "document.json")
         core.check_facts(facts_doc)
-        title = document.get("title") or facts_doc.get("title") or ""
+        request = {}
+        if (job / "request.json").is_file():
+            request = read_json(job / "request.json")
+        title = document.get("title") or facts_doc.get("title") or request.get("title") or ""
         if not title:
             log("document.json 沒有 title 欄，開場說明改用「公告重點」")
 
@@ -64,6 +67,15 @@ def main(argv=None):
         if script is None:
             script = core.build_template(args.style, title, facts_doc)
 
+        # 聯絡窗口要保留（AGENTS.md 第 3 節）：結尾字卡沒有的話，從原文找承辦人、分機、信箱
+        closing = next((c for c in script["cards"] if c["id"] == "closing"), None)
+        if closing is not None and not closing.get("quote"):
+            contact = next((f for f in facts_doc["facts"] if f.get("label") == "聯絡窗口" and f.get("verified")), None)
+            found = (contact["text"], core.page_label(contact)) if contact else core.find_contact(document)
+            if found:
+                closing["quote"], closing["page_label"] = found
+                closing["caption"] = "聯絡窗口"
+                log("結尾字卡放上聯絡窗口：" + found[0][:40])
         out_dir = job / args.style
         out_dir.mkdir(parents=True, exist_ok=True)
         tmp = out_dir / "script.json.tmp"

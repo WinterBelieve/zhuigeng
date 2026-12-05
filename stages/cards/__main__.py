@@ -278,7 +278,14 @@ def bad_cut(text, cut):
     return before.isdigit() or after.isdigit() or after in "年月日時分)）%％" or before in "(（"
 
 
+def display_text(text):
+    """字幕只在畫面上拿掉項目符號（○）和句首編號（3.），台詞檔的原文不動。"""
+    text = re.sub(r"[○●◎•◆◇■□▪・※]\s*", "", text)
+    return re.sub(r"(^|[，。：；、,])\s*\d{1,2}[.、)）](?!\d)\s*", r"\1", text)
+
+
 def caption_chunks(text, limit=CAPTION_CHUNK):
+    text = display_text(text)
     parts = [p for p in re.findall(rf"[^{BREAK_AFTER}]*[{BREAK_AFTER}]?", text) if p]
     chunks, current = [], ""
     for part in parts:
@@ -358,6 +365,8 @@ def card_html(card, number, interval, sizes, images):
     )
     # 第 2、3 張放截止日與資格原文；第 4 張（結尾）有聯絡窗口時也用原文框顯示
     quote = card.get("quote") if number in (2, 3, 4) else ""
+    if quote:  # 行首的項目符號或編號（○、1.）只在畫面上拿掉，原文其他字不動
+        quote = re.sub(r"^\s*(?:[○●◎•◆◇■□▪・※]|\d{1,2}[.、)）])\s*", "", quote)
     if quote and len(quote) > 30:
         # 長原文在逗號、分號、冒號後換行分段，只改排版，字一個都不動
         quote = re.sub(r"([，；：,;:])(?=.)", "\\1\n", quote)
