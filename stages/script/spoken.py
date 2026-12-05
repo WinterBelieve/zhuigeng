@@ -73,11 +73,12 @@ def to_spoken(text):
     s = unicodedata.normalize("NFKC", text)
     s = re.sub(r"\s+", "", s)
     s = re.sub(r"[○●◎•◆◇■□▪・※]", "", s)  # 項目符號不念
-    s = re.sub(r"(^|[，。：；、,])\d{1,2}[.、)）](?!\d)", r"\1", s)  # 句首編號（3.）不念
+    s = re.sub(r"(^|[，。：；、,:;])\d{1,2}[.、)）](?!\d)", r"\1", s)  # 句首編號（3.）不念
     # weekday in brackets right after a date: 115/12/11(五) -> ...星期五
     s = re.sub(rf"(?<=[\d日])\(([{WEEKDAYS}])\)", lambda m: "星期" + m.group(1), s)
-    s = re.sub(r"(\d{2,4})/(\d{1,2})/(\d{1,2})", lambda m: _date(*m.groups()), s)
-    s = re.sub(r"(?<![\d/])(\d{1,2})/(\d{1,2})(?![\d/])", lambda m: f"{_int(m.group(1))}月{_int(m.group(2))}日", s)
+    s = re.sub(r"(\d{2,4})/(\d{1,2})/(\d{1,2})日?", lambda m: _date(*m.groups()), s)
+    s = re.sub(r"(?<![\d/])(\d{1,2})/(\d{1,2})(?![\d/])日?", lambda m: f"{_int(m.group(1))}月{_int(m.group(2))}日", s)
+    s = re.sub(r"(?<=\d)[-~～](?=\d{1,2}月)", "到", s)  # 1-6月 -> 一到六月
     s = re.sub(r"(\d{1,2}):(\d{2})", lambda m: _time(*m.groups()), s)
     s = re.sub(r"(\d[\d,]*(?:\.\d+)?)%", lambda m: "百分之" + _decimal(m.group(1)), s)
     s = re.sub(r"\d{1,3}(?:,\d{3})+(?:\.\d+)?|\d+\.\d+|\d+", lambda m: _decimal(m.group(0)), s)

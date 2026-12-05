@@ -281,11 +281,18 @@ def bad_cut(text, cut):
 def display_text(text):
     """字幕只在畫面上拿掉項目符號（○）和句首編號（3.），台詞檔的原文不動。"""
     text = re.sub(r"[○●◎•◆◇■□▪・※]\s*", "", text)
-    return re.sub(r"(^|[，。：；、,])\s*\d{1,2}[.、)）](?!\d)\s*", r"\1", text)
+    return re.sub(r"(^|[，。：；、,:;])\s*\d{1,2}[.、)）](?!\d)\s*", r"\1", text)
+
+
+TIME_COLON = "\ue000"  # 0:00、23:59 的冒號不當斷句點，分段後再換回來
 
 
 def caption_chunks(text, limit=CAPTION_CHUNK):
-    text = display_text(text)
+    chunks = _caption_chunks(re.sub(r"(?<=[0-9０-９])[:：](?=[0-9０-９])", TIME_COLON, display_text(text)), limit)
+    return [c.replace(TIME_COLON, ":") for c in chunks]
+
+
+def _caption_chunks(text, limit):
     parts = [p for p in re.findall(rf"[^{BREAK_AFTER}]*[{BREAK_AFTER}]?", text) if p]
     chunks, current = [], ""
     for part in parts:
@@ -369,7 +376,7 @@ def card_html(card, number, interval, sizes, images):
         quote = re.sub(r"^\s*(?:[○●◎•◆◇■□▪・※]|\d{1,2}[.、)）])\s*", "", quote)
     if quote and len(quote) > 30:
         # 長原文在逗號、分號、冒號後換行分段，只改排版，字一個都不動
-        quote = re.sub(r"([，；：,;:])(?=.)", "\\1\n", quote)
+        quote = re.sub(r"([，；：,;]|(?<![0-9０-９]):|:(?![0-9０-９]))(?=.)", "\\1\n", quote)
     page = card.get("page_label") if number in (2, 3, 4) else ""
     caption = "\n".join(line["text"] for line in card["lines"])
     quote_size = fitted_size(quote or "", sizes["quote"], "quote")
@@ -378,8 +385,10 @@ def card_html(card, number, interval, sizes, images):
         quote_size = fitted_size(quote, sizes["quote"], "quote")
     quotation = tag("blockquote", quote, css_class="quote", size=quote_size)
     quotation = re.sub(
-        r"(?<![0-9０-９])(?:[0-9０-９]{1,4}年)?[0-9０-９]{1,2}月[0-9０-９]{1,2}日"
-        r"|[（(](?:星期[一二三四五六日天]|含)[）)]|(?<![0-9０-９])[0-9０-９]{1,4}[％%]",
+        r"(?<![0-9０-９])(?:[0-9０-９]{1,4}\s*年\s*)?[0-9０-９]{1,2}\s*月\s*[0-9０-９]{1,2}\s*日"
+        r"|[（(](?:星期[一二三四五六日天]|含)[）)]|(?<![0-9０-９])[0-9０-９]{1,4}[％%]"
+        r"|(?<![0-9０-９])[0-9]{2,4}/[0-9]{1,2}(?:/[0-9]{1,2})?(?:\s*[（(][一二三四五六日天][）)])?"
+        r"|(?<![0-9０-９])[0-9]{1,2}:[0-9]{2}|[（(][一二三四五六日天][）)]",
         r'<span class="keep-together">\g<0></span>',
         quotation,
     )

@@ -88,7 +88,7 @@ def extract_with_air(document: dict, model: str) -> tuple[dict, dict]:
         method="POST",
     )
     try:
-        with urllib.request.urlopen(request, timeout=90) as response:
+        with urllib.request.urlopen(request, timeout=200) as response:
             result = json.load(response)
     except urllib.error.HTTPError as error:
         raise ValueError(f"AIR 回傳 HTTP {error.code}；請確認金鑰、模型或服務狀態。") from None
