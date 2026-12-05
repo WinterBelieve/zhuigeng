@@ -1,4 +1,17 @@
 {
+  "colors": {
+    "background": "#F9DE69",
+    "text": "#241A22",
+    "accent": "#2D3A97",
+    "quote_background": "#F2F2F2"
+  },
+  "font_sizes": {
+    "title": 60,
+    "description": 36,
+    "quote": 44,
+    "caption": 36
+  },
+  "speech_rate": 1.05,
   "images": {
     "scholarship": "bg_scholarship.png",
     "course": "bg_course.png",
