@@ -1,0 +1,353 @@
+<!doctype html>
+<html lang="zh-Hant">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>追庚</title>
+    <style>
+      :root {
+        color-scheme: light;
+        --ink: #111827;
+        --muted: #6b7280;
+        --line: #d9dee7;
+        --panel: #f5f7fa;
+        --paper: #ffffff;
+        --accent: #e44b12;
+        --accent-dark: #c63e0b;
+        --green: #17a85a;
+        --blue: #2563eb;
+        --shadow: 0 10px 24px rgba(17, 24, 39, 0.07);
+      }
+
+      * { box-sizing: border-box; }
+
+      html, body { min-height: 100%; }
+
+      body {
+        margin: 0;
+        background: var(--panel);
+        color: var(--ink);
+        font-family: "Noto Sans TC", "PingFang TC", "Microsoft JhengHei", sans-serif;
+        font-size: 14px;
+        line-height: 1.55;
+      }
+
+      button, a { font: inherit; }
+
+      button { cursor: pointer; }
+
+      button:focus-visible, a:focus-visible, video:focus-visible {
+        outline: 3px solid rgba(37, 99, 235, 0.35);
+        outline-offset: 2px;
+      }
+
+      .app-shell {
+        min-height: 100vh;
+        display: flex;
+        flex-direction: column;
+      }
+
+      .topbar {
+        padding: 24px 20px 18px;
+        background: var(--paper);
+        border-bottom: 1px solid var(--line);
+      }
+
+      .brand-row {
+        display: flex;
+        align-items: flex-start;
+        justify-content: space-between;
+        gap: 12px;
+      }
+
+      .brand {
+        margin: 0;
+        font-size: 28px;
+        letter-spacing: -0.04em;
+        line-height: 1.1;
+      }
+
+      .brand-subtitle {
+        margin: 6px 0 0;
+        color: var(--muted);
+        font-size: 13px;
+      }
+
+      .connection {
+        display: inline-flex;
+        align-items: center;
+        gap: 6px;
+        color: var(--muted);
+        font-size: 11px;
+        white-space: nowrap;
+      }
+
+      .connection-dot {
+        width: 8px;
+        height: 8px;
+        border-radius: 50%;
+        background: #a1a9b8;
+      }
+
+      .connection-dot.online { background: var(--green); }
+
+      .controls {
+        display: grid;
+        gap: 12px;
+        margin-top: 20px;
+      }
+
+      .style-switcher {
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        gap: 8px;
+      }
+
+      .style-button {
+        border: 1px solid #aeb6c5;
+        border-radius: 999px;
+        background: var(--paper);
+        color: var(--ink);
+        padding: 8px 12px;
+        transition: background 160ms ease, color 160ms ease, border-color 160ms ease;
+      }
+
+      .style-button[aria-pressed="true"] {
+        border-color: var(--ink);
+        background: var(--ink);
+        color: #fff;
+      }
+
+      .primary-button {
+        border: 0;
+        border-radius: 9px;
+        background: var(--accent);
+        color: #fff;
+        padding: 11px 14px;
+        font-weight: 700;
+        transition: background 160ms ease, transform 160ms ease;
+      }
+
+      .primary-button:hover { background: var(--accent-dark); }
+      .primary-button:active { transform: translateY(1px); }
+      .primary-button[disabled] { cursor: wait; opacity: 0.65; }
+
+      main {
+        flex: 1;
+        padding: 18px 20px 28px;
+      }
+
+      .status-message {
+        margin: 0 0 16px;
+        color: var(--muted);
+        font-size: 12px;
+      }
+
+      .section-heading {
+        margin: 0 0 10px;
+        font-size: 15px;
+      }
+
+      .facts-list {
+        display: grid;
+        gap: 10px;
+      }
+
+      .fact-card {
+        padding: 14px;
+        border: 1px solid #e1e5eb;
+        border-radius: 10px;
+        background: var(--paper);
+        box-shadow: var(--shadow);
+      }
+
+      .fact-label {
+        margin: 0 0 5px;
+        color: var(--accent);
+        font-size: 12px;
+        font-weight: 700;
+      }
+
+      .fact-text {
+        margin: 0;
+        font-size: 15px;
+        font-weight: 600;
+        line-height: 1.65;
+        overflow-wrap: anywhere;
+      }
+
+      .fact-meta {
+        display: flex;
+        flex-wrap: wrap;
+        align-items: center;
+        gap: 5px 10px;
+        margin-top: 10px;
+        color: var(--muted);
+        font-size: 12px;
+      }
+
+      .fact-verified { color: var(--green); }
+      .fact-warning { color: var(--accent); font-weight: 700; }
+      .fact-origin { color: #7c3aed; }
+
+      .source-link {
+        color: var(--blue);
+        text-decoration: none;
+      }
+
+      .source-link:hover { text-decoration: underline; }
+
+      .video-section {
+        margin-top: 20px;
+      }
+
+      .video-frame {
+        width: min(100%, 230px);
+        margin: 0 auto;
+        overflow: hidden;
+        border-radius: 10px;
+        background: var(--ink);
+        box-shadow: var(--shadow);
+      }
+
+      .video-frame video {
+        display: block;
+        width: 100%;
+        aspect-ratio: 9 / 16;
+        background: #2e394b;
+      }
+
+      .video-placeholder {
+        display: grid;
+        place-items: center;
+        aspect-ratio: 9 / 16;
+        padding: 22px;
+        color: #d6dce5;
+        text-align: center;
+        font-size: 13px;
+      }
+
+      .video-placeholder strong {
+        display: block;
+        margin-bottom: 6px;
+        color: #fff;
+        font-size: 15px;
+      }
+
+      .progress-card {
+        margin-top: 16px;
+        padding: 14px;
+        border-radius: 10px;
+        background: var(--ink);
+        color: #fff;
+      }
+
+      .progress-card[hidden], .video-section[hidden] { display: none; }
+
+      .progress-title { margin: 0; font-weight: 700; }
+
+      .progress-detail {
+        margin: 5px 0 0;
+        color: #aeb8c8;
+        font-size: 12px;
+      }
+
+      .empty-state {
+        padding: 20px 14px;
+        border: 1px dashed #c5ccd7;
+        border-radius: 10px;
+        color: var(--muted);
+        text-align: center;
+      }
+
+      .footer-note {
+        margin: 24px 0 0;
+        color: #8a93a3;
+        font-size: 11px;
+        text-align: center;
+      }
+
+      .sample-controls {
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        gap: 8px;
+        margin-top: 10px;
+        color: #8a93a3;
+        font-size: 11px;
+      }
+
+      .sample-controls select {
+        border: 1px solid #c5ccd7;
+        border-radius: 6px;
+        background: var(--paper);
+        color: var(--muted);
+        padding: 3px 6px;
+        font: inherit;
+      }
+
+      @media (max-width: 360px) {
+        .topbar, main { padding-left: 16px; padding-right: 16px; }
+        .brand { font-size: 25px; }
+      }
+
+      @media (prefers-reduced-motion: reduce) {
+        *, *::before, *::after { scroll-behavior: auto !important; transition-duration: 0.01ms !important; }
+      }
+    </style>
+  </head>
+  <body>
+    <div class="app-shell">
+      <header class="topbar">
+        <div class="brand-row">
+          <div>
+            <h1 class="brand">追庚</h1>
+            <p class="brand-subtitle">公告重點，一滑就懂</p>
+          </div>
+          <span class="connection" id="connectionStatus" role="status">
+            <span class="connection-dot" id="connectionDot" aria-hidden="true"></span>
+            <span id="connectionText">檢查後端中</span>
+          </span>
+        </div>
+        <div class="controls">
+          <div class="style-switcher" aria-label="影片風格">
+            <button class="style-button" type="button" data-style="meme" aria-pressed="true">迷因版</button>
+            <button class="style-button" type="button" data-style="formal" aria-pressed="false">正經版</button>
+          </div>
+          <button class="primary-button" id="generateButton" type="button">產生短影音</button>
+        </div>
+      </header>
+
+      <main>
+        <p class="status-message" id="statusMessage">先顯示範例重點。開啟公告頁後可以送出目前頁面。</p>
+        <section aria-labelledby="factsHeading">
+          <h2 class="section-heading" id="factsHeading">重點</h2>
+          <div class="facts-list" id="factsList" aria-live="polite"></div>
+        </section>
+
+        <section class="video-section" id="videoSection" aria-labelledby="videoHeading" hidden>
+          <h2 class="section-heading" id="videoHeading">影片</h2>
+          <div class="video-frame" id="videoFrame"></div>
+        </section>
+
+        <section class="progress-card" id="progressCard" aria-live="polite" hidden>
+          <p class="progress-title" id="progressTitle"></p>
+          <p class="progress-detail" id="progressDetail"></p>
+        </section>
+
+        <p class="footer-note">資料先以本機範例展示，產生後會換成公告內容。</p>
+        <label class="sample-controls" for="sampleState">
+          展示狀態
+          <select id="sampleState">
+            <option value="done">影片完成</option>
+            <option value="initial">初始</option>
+            <option value="working">處理中</option>
+            <option value="facts">重點先出來</option>
+            <option value="error">錯誤</option>
+          </select>
+        </label>
+      </main>
+    </div>
+    <script src="sidepanel.js"></script>
+  </body>
+</html>
