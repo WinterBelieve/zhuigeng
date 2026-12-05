@@ -245,7 +245,23 @@
         color: #fff;
       }
 
-      .progress-card[hidden], .video-section[hidden] { display: none; }
+      .report-link {
+        display: block;
+        width: min(100%, 230px);
+        margin: 10px auto 0;
+        padding: 8px 12px;
+        border: 1px solid #c5d3f0;
+        border-radius: 9px;
+        background: var(--paper);
+        color: var(--blue);
+        text-align: center;
+        text-decoration: none;
+        font-weight: 600;
+      }
+
+      .report-link:hover { text-decoration: underline; }
+
+      .progress-card[hidden], .video-section[hidden], .report-link[hidden] { display: none; }
 
       .progress-title { margin: 0; font-weight: 700; }
 
@@ -331,6 +347,7 @@
         <section class="video-section" id="videoSection" aria-labelledby="videoHeading" hidden>
           <h2 class="section-heading" id="videoHeading">影片</h2>
           <div class="video-frame" id="videoFrame"></div>
+          <a class="report-link" id="reportLink" target="_blank" rel="noopener noreferrer" hidden>查看核對結果</a>
         </section>
 
         <section class="progress-card" id="progressCard" aria-live="polite" hidden>

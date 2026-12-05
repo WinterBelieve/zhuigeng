@@ -41,6 +41,7 @@ async function initialize() {
   elements.factsList = document.querySelector("#factsList");
   elements.videoSection = document.querySelector("#videoSection");
   elements.videoFrame = document.querySelector("#videoFrame");
+  elements.reportLink = document.querySelector("#reportLink");
   elements.progressCard = document.querySelector("#progressCard");
   elements.progressTitle = document.querySelector("#progressTitle");
   elements.progressDetail = document.querySelector("#progressDetail");
@@ -71,7 +72,8 @@ async function initialize() {
 }
 
 const CGU_PAGE = /^https:\/\/www\.cgu\.edu\.tw\//i;
-const OUTLOOK_PAGE = /^https:\/\/outlook\.(office|office365|live)\.com\//i;
+// 新版 Outlook 網頁版的網址是 outlook.cloud.microsoft
+const OUTLOOK_PAGE = /^https:\/\/outlook\.(?:(?:office|office365|live)\.com|cloud\.microsoft)\//i;
 
 // 到了長庚公告頁才顯示重點：問後端這則做過沒有，做過就直接顯示重點與影片。
 async function refreshForActiveTab() {
@@ -323,7 +325,7 @@ async function collectCurrentRequest() {
   return request;
 }
 
-const OUTLOOK_HOSTS = ["outlook.office.com", "outlook.office365.com", "outlook.live.com"];
+const OUTLOOK_HOSTS = ["outlook.office.com", "outlook.office365.com", "outlook.live.com", "outlook.cloud.microsoft"];
 
 function isOutlookUrl(url) {
   if (!url) return false;
@@ -475,6 +477,24 @@ function renderProgress(progress) {
     elements.videoSection.hidden = true;
     elements.videoFrame.replaceChildren();
   }
+  // 核對結果頁只在後端真的有給 report_url 時顯示（範例模式沒有）。
+  renderReportLink(state.mode === "live" ? progress.report_url : "");
+}
+
+function renderReportLink(reportUrl) {
+  const href = reportUrl ? resolveBackendFileUrl(reportUrl) : "";
+  elements.reportLink.hidden = !href;
+  if (href) {
+    elements.reportLink.href = href;
+  } else {
+    elements.reportLink.removeAttribute("href");
+  }
+}
+
+function resolveBackendFileUrl(path) {
+  if (/^https?:\/\//i.test(path)) return path;
+  const backendUrl = getBackendBaseUrl();
+  return backendUrl ? `${backendUrl}/${path.replace(/^\/+/, "")}` : "";
 }
 
 function renderFacts(facts) {
@@ -606,6 +626,7 @@ function clearProgress() {
   elements.videoSection.hidden = true;
   elements.videoSection.dataset.ready = "false";
   elements.videoFrame.replaceChildren();
+  renderReportLink("");
   elements.progressCard.hidden = true;
 }
 
