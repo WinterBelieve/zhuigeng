@@ -438,7 +438,7 @@ function renderFacts(facts) {
 
     const label = document.createElement("p");
     label.className = "fact-label";
-    label.textContent = factLabel(fact.type);
+    label.textContent = fact.label || factLabel(fact.type);
 
     const text = document.createElement("p");
     text.className = "fact-text";
