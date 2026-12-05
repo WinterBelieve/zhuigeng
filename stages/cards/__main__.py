@@ -356,11 +356,12 @@ def card_html(card, number, interval, sizes, images):
         "p", card["caption"], css_class="description",
         size=fitted_size(card["caption"], sizes["description"], "description"),
     )
-    quote = card.get("quote") if number in (2, 3) else ""
+    # 第 2、3 張放截止日與資格原文；第 4 張（結尾）有聯絡窗口時也用原文框顯示
+    quote = card.get("quote") if number in (2, 3, 4) else ""
     if quote and len(quote) > 30:
         # 長原文在逗號、分號、冒號後換行分段，只改排版，字一個都不動
         quote = re.sub(r"([，；：,;:])(?=.)", "\\1\n", quote)
-    page = card.get("page_label") if number in (2, 3) else ""
+    page = card.get("page_label") if number in (2, 3, 4) else ""
     caption = "\n".join(line["text"] for line in card["lines"])
     quote_size = fitted_size(quote or "", sizes["quote"], "quote")
     if quote and number == 3 and quote_size < min(MIN_ELIGIBILITY_SIZE, sizes["quote"]):

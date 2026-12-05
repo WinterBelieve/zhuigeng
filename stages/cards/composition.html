@@ -166,6 +166,13 @@
       white-space: nowrap;
     }
 
+    /* 螢光筆：日期、百分比、星期這些不能錯的字，動畫時從左到右劃過 */
+    .quote .keep-together {
+      background-image: linear-gradient(transparent 58%, color-mix(in srgb, var(--accent) 55%, transparent) 58%);
+      background-repeat: no-repeat;
+      background-size: 100% 100%;
+    }
+
     .source {
       color: color-mix(in srgb, var(--text) 72%, var(--quote-background));
       font-size: calc(var(--description-size) * 0.84);
@@ -219,6 +226,7 @@
   <script>
     window.__timelines = window.__timelines || {};
     const tl = gsap.timeline({ paused: true });
+    // 特效（GSAP 動畫）試過會讓 HyperFrames 0.9.70 輸出卡在啟動瀏覽器階段，12:30 凍結前先不加
     window.__timelines["zhuigeng"] = tl;
   </script>
 </body>

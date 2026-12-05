@@ -9,7 +9,7 @@ from .spoken import to_spoken
 
 STYLES = ("formal", "meme")
 CARD_IDS = ("opening", "deadline", "eligibility", "closing")
-MAX_LINES = 4  # 開場、截止日、資格、結尾各一句
+MAX_LINES = 5  # 開場、截止日、資格、結尾各一句；有金額時資格卡多一句
 # 字數上限（暫定，第一支影片出來後再調；以 text 的字數算，代號換回原文後）
 LIMITS = {"heading": 10, "caption": 24, "quote": 80, "line": 70}
 CODE = re.compile(r"\{(F\d+)\}")
@@ -104,9 +104,9 @@ def pick(facts_doc):
         by_type.setdefault(f["type"], []).append(f)
     deadline = (by_type.get("deadline") or [None])[0]
     elig_all = by_type.get("eligibility") or []
-    # 台詞只講重點：資格選最短的那一條；不再另外加金額或應備文件那一句（原文仍在面板與核對報告裡）
+    # 台詞只講重點：資格選最短的那一條；原文寫了金額才多念一句金額（應備文件不念，原文仍在面板與核對報告裡）
     eligibility = min(elig_all, key=lambda f: len(f["text"])) if elig_all else None
-    extra = None
+    extra = (by_type.get("amount") or [None])[0]
     skipped = [f["id"] for f in facts_doc["facts"] if f.get("verified") is not True]
     return {"deadline": deadline, "eligibility": eligibility, "extra": extra, "skipped_unverified": skipped}
 
