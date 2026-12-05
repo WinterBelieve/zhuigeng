@@ -23,6 +23,10 @@
     "deadline": "char_deadline.png",
     "eligibility": "char_eligibility.png",
     "closing": "char_closing.png",
-    "graduation_closing": "ufo_pigeon.png"
+    "graduation_closing": "ufo_pigeon.png",
+    "scholarship_eligibility": "pigeon_redenvelope.png",
+    "course_opening": "blackcat_books.png",
+    "graduation_deadline": "pigeon_angry.png",
+    "graduation_eligibility": "pigeon_pointing.png"
   }
 }
