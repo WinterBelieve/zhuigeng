@@ -1,12 +1,10 @@
 {
   "version": "draft-2026-12-05",
   "notes": [
-    "每則公告用 url 對應。page：內文記 0，附件從 1 開始。",
-    "text 是原文字串，一字不改（連相容字的編碼都照原文）；比對前先做 NFKC 正規化（相容字、全形半形），再去掉空白（含不換行空白 U+00A0）與換行。",
-    "also_in：同一項也出現在別的位置；沒寫 text 表示字串和主項相同。",
-    "missing：原文沒有寫的欄位。other：不屬於四大欄、但核對時值得看的句子。",
-    "承辦人姓名、分機、信箱一律不放。",
-    "reviewed=false：AI 先整理，等隊長逐項對過原文後改成 true。"
+    "每則公告用 url 對應；items 是核對用的四大欄（截止日、資格、金額、應備文件），格式與 stages/check 相同。",
+    "page：內文記 0，附件從 1 開始；text 是原文字串，一字不改（連相容字的編碼都照原文）；比對前先做 NFKC 再去掉空白。",
+    "text 為 null 表示原文沒有寫這一欄。also_in：同一句也出現在別的位置。",
+    "other_notes：不屬於四大欄、但值得看的句子，不參與核對。承辦人姓名、分機、信箱一律不放。"
   ],
   "announcements": [
     {
@@ -28,60 +26,76 @@
           "url": "https://www.cgu.edu.tw/academic/ServerFile/Get/06fb0dc6-5ea4-427b-b68e-b24a9e2de61d?nodeId=10892&sId=85459&isCms=False"
         }
       ],
-      "items": {
-        "deadline": [
-          {
-            "text": "115/11/2 (一) 0:00 至 115/12/11 (五) 23:59。",
-            "source": "115-1 期中停修公告.pdf",
-            "page": 1,
-            "note": "內文只寫日期沒寫時間；英文附件寫第 9~12 週，和中文的第九~十四週不一致",
-            "also_in": [
-              {
-                "source": "內文",
-                "page": 0,
-                "text": "115-1 申請停修時間：115/11/2 ~ 115/12/11"
-              }
-            ]
-          }
-        ],
-        "eligibility": [
-          {
-            "text": "停修課程後，總修讀學分數仍需符合最低應修學分數下限之限制（大三含以下 12 學分、大四 9 學分、延畢生及研究生仍有修課學分數即可）。",
-            "source": "115-1 期中停修公告.pdf",
-            "page": 1
-          }
-        ],
-        "amount": [],
-        "documents": [
-          {
-            "text": "期中停修申請單",
-            "source": "115-1 期中停修公告.pdf",
-            "page": 1,
-            "note": "在線上核簽系統（Flow）填的表單，不是紙本"
-          }
-        ],
-        "other": [
-          {
-            "text": "授課老師三天內未核准，得視為不同意。",
-            "source": "115-1 期中停修公告.pdf",
-            "page": 1
-          },
-          {
-            "text": "當學期曾停修課程者，次學期不得領取成績優良獎學金。",
-            "source": "115-1 期中停修公告.pdf",
-            "page": 1
-          },
-          {
-            "text": "停修不等同退選，但該課程不計成績、學分，不影響排名，不予核退學雜（分）費",
-            "source": "115-1 期中停修公告.pdf",
-            "page": 1
-          }
-        ]
-      },
+      "items": [
+        {
+          "answer_id": "deadline-1",
+          "label": "截止日",
+          "type": "deadline",
+          "text": "115/11/2 (一) 0:00 至 115/12/11 (五) 23:59。",
+          "source": "115-1 期中停修公告.pdf",
+          "page": 1,
+          "language": "zh-Hant",
+          "note": "內文只寫日期沒寫時間；英文附件寫第 9~12 週，和中文的第九~十四週不一致",
+          "also_in": [
+            {
+              "source": "內文",
+              "page": 0,
+              "text": "115-1 申請停修時間：115/11/2 ~ 115/12/11"
+            }
+          ]
+        },
+        {
+          "answer_id": "eligibility-1",
+          "label": "資格",
+          "type": "eligibility",
+          "text": "停修課程後，總修讀學分數仍需符合最低應修學分數下限之限制（大三含以下 12 學分、大四 9 學分、延畢生及研究生仍有修課學分數即可）。",
+          "source": "115-1 期中停修公告.pdf",
+          "page": 1,
+          "language": "zh-Hant"
+        },
+        {
+          "answer_id": "amount-1",
+          "label": "金額",
+          "type": "amount",
+          "text": null,
+          "source": "內文",
+          "page": 0,
+          "language": "any",
+          "note": "原文沒有寫"
+        },
+        {
+          "answer_id": "documents-1",
+          "label": "應備文件",
+          "type": "documents",
+          "text": "期中停修申請單",
+          "source": "115-1 期中停修公告.pdf",
+          "page": 1,
+          "language": "zh-Hant",
+          "note": "在線上核簽系統（Flow）填的表單，不是紙本"
+        }
+      ],
       "missing": [
         "amount"
       ],
-      "reviewed": false
+      "reviewed": false,
+      "other_notes": [
+        {
+          "text": "授課老師三天內未核准，得視為不同意。",
+          "source": "115-1 期中停修公告.pdf",
+          "page": 1
+        },
+        {
+          "text": "當學期曾停修課程者，次學期不得領取成績優良獎學金。",
+          "source": "115-1 期中停修公告.pdf",
+          "page": 1
+        },
+        {
+          "text": "停修不等同退選，但該課程不計成績、學分，不影響排名，不予核退學雜（分）費",
+          "source": "115-1 期中停修公告.pdf",
+          "page": 1
+        }
+      ],
+      "review_status": "AI 整理、程式已確認每句出現在標示頁，尚未經隊長人工核對"
     }
   ]
 }
