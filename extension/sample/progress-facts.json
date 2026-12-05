@@ -3,27 +3,57 @@
   "job_id": "sample-job",
   "style": "meme",
   "stage": "facts",
-  "title": "○○獎學金申請公告（示意）",
+  "title": "114學年度第二學期申請課程「停修」注意事項",
   "facts": [
     {
       "id": "F1",
       "type": "deadline",
-      "text": "申請至 12 月 18 日（五）17:00 止，逾期不受理。",
-      "source": "申請辦法.pdf",
-      "source_url": "https://example.edu/notice/scholarship.pdf#page=2",
-      "page": 2,
+      "text": "115/4/20 (一) 0:00 至 115/5/15 (五) 23:59。",
+      "source": "內文",
+      "source_url": "https://www.cgu.edu.tw/academic/Subject/Detail/77276?nodeId=10892",
+      "page": 0,
       "verified": true,
-      "origin": "answer_table"
+      "origin": "ai"
     },
     {
       "id": "F2",
       "type": "eligibility",
-      "text": "大學部二年級以上在學學生，前一學期學業平均 80 分以上。",
-      "source": "申請辦法.pdf",
-      "source_url": "https://example.edu/notice/scholarship.pdf#page=1",
-      "page": 1,
+      "text": "除正課暨配合的實驗外，停修以一科為限。",
+      "source": "內文",
+      "source_url": "https://www.cgu.edu.tw/academic/Subject/Detail/77276?nodeId=10892",
+      "page": 0,
       "verified": true,
-      "origin": "answer_table"
+      "origin": "ai"
+    },
+    {
+      "id": "F3",
+      "type": "eligibility",
+      "text": "學生停修課程後，總修讀學分數仍需符合最低應修學分數下限之限制（大三含以下12學分、最高年級為9學分、延畢生及研究生仍有修課即可）。",
+      "source": "內文",
+      "source_url": "https://www.cgu.edu.tw/academic/Subject/Detail/77276?nodeId=10892",
+      "page": 0,
+      "verified": true,
+      "origin": "ai"
+    },
+    {
+      "id": "F4",
+      "type": "documents",
+      "text": "期中停修申請單",
+      "source": "內文",
+      "source_url": "https://www.cgu.edu.tw/academic/Subject/Detail/77276?nodeId=10892",
+      "page": 0,
+      "verified": true,
+      "origin": "ai"
+    },
+    {
+      "id": "F5",
+      "type": "other",
+      "text": "當學期曾停修課程者，次學期不得領取成績優良獎學金。",
+      "source": "內文",
+      "source_url": "https://www.cgu.edu.tw/academic/Subject/Detail/77276?nodeId=10892",
+      "page": 0,
+      "verified": true,
+      "origin": "ai"
     }
   ],
   "video_url": "",
