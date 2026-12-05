@@ -268,6 +268,16 @@
   .fix-card { padding: 18px 26px; background: rgba(255,249,233,.72); border: 3px solid #765d43; border-radius: 14px; }
   .fix-card .q { margin: 0 0 8px; font-size: 26px; font-weight: 900; color: #a2421a; }
   .fix-card .a { margin: 0; font-size: 24px; line-height: 1.38; font-weight: 650; }
+  /* 內文左右對齊、自然換行、標點不放行首。很窄的卡片（流程、時間軸）靠左，免得英文數字換行時前一行被拉開 */
+  .pipe-step p, .tl-card p { line-break: strict; word-break: normal; }
+  .problem-copy p, .flow-wire .wire-card p, .demo-steps li, .demo-side p,
+  .fix-card .q, .fix-card .a, .member-table td, .codex-copy p, .limit-wire p,
+  .wire-caption {
+    text-align: justify;
+    text-justify: inter-character;
+    line-break: strict;
+    word-break: normal;
+  }
   @media print {
     html, body { width: 1920px; min-height: auto; }
     .slide { left: auto; margin-left: 0; margin-bottom: 0; transform: none; page-break-after: always; break-after: page; }
