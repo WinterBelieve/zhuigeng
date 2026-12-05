@@ -303,8 +303,9 @@ class Handler(BaseHTTPRequestHandler):
                 raise ValueError("request 缺少欄位：" + "、".join(missing))
             if request["style"] not in STYLES:
                 raise ValueError("style 必須是 formal 或 meme")
-            if not re.match(r"https?://", str(request["url"])):
-                raise ValueError("url 必須是 http 或 https 網址")
+            # 公告頁是 http(s) 網址；Outlook 信件沒有公開網址，面板送 outlook:<雜湊>
+            if not re.match(r"(https?://|outlook:[0-9a-f]{8,}$)", str(request["url"])):
+                raise ValueError("url 必須是 http(s) 網址或 outlook:<編號>")
             request["force"] = bool(request.get("force", False))
         except (ValueError, json.JSONDecodeError) as exc:
             return self.send_json(400, {"error": str(exc)})
