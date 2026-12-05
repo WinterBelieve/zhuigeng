@@ -39,10 +39,15 @@
       position: absolute;
       inset: 0;
       display: grid;
+      grid-template-columns: minmax(0, 1fr);
       grid-template-rows: auto minmax(0, 1fr) auto;
-      gap: 44px;
-      padding: 300px 70px 160px;
+      gap: 24px;
+      padding: 190px 70px 132px;
       background-color: var(--background);
+    }
+
+    .card:has(.character) {
+      grid-template-rows: auto minmax(260px, 1fr) auto;
     }
 
     .background {
@@ -67,6 +72,7 @@
     .character {
       position: relative;
       z-index: 1;
+      grid-column: 1;
       grid-row: 2;
       align-self: end;
       justify-self: start;
@@ -86,12 +92,13 @@
     .main-content {
       position: relative;
       z-index: 2;
+      grid-column: 1;
       grid-row: 1;
       align-self: start;
       display: grid;
       min-width: 0;
       min-height: 0;
-      gap: 44px;
+      gap: 22px;
     }
 
     h1, p, blockquote {
@@ -118,7 +125,7 @@
     }
 
     .card:is([data-card-kind="deadline"], [data-card-kind="eligibility"]) .description {
-      padding: 18px 26px;
+      padding: 12px 24px;
       border-radius: 18px;
       background-color: var(--subtitle-background, #141e2b);
       color: var(--subtitle-text, #fff);
@@ -134,16 +141,16 @@
     .card:is([data-card-kind="opening"], [data-card-kind="closing"]) .description {
       display: grid;
       align-content: center;
-      min-height: 232px;
-      padding: 42px 50px;
+      min-height: 160px;
+      padding: 28px 48px;
     }
 
     .quote-panel {
       display: grid;
-      grid-template-rows: 1fr auto;
-      gap: 28px;
-      min-height: 500px;
-      padding: 46px 50px 40px;
+      grid-template-rows: minmax(0, 1fr) auto;
+      gap: 16px;
+      min-height: 350px;
+      padding: 32px 48px 30px;
     }
 
     .quote {
@@ -170,11 +177,12 @@
     .caption {
       position: relative;
       z-index: 2;
+      grid-column: 1;
       grid-row: 3;
       display: grid;
       align-content: center;
-      min-height: 230px;
-      padding: 42px 50px;
+      min-height: 156px;
+      padding: 24px 42px;
       border-radius: 30px;
       background-color: var(--subtitle-background, #141e2b);
       color: var(--subtitle-text, #fff);
@@ -182,7 +190,23 @@
       font-weight: 600;
       line-height: 1.4;
       text-align: center;
-      white-space: pre-line;
+      white-space: pre-wrap;
+    }
+
+    /* 字幕分段：每段只在念到時出現，位置和原本的字幕框相同 */
+    .caption-space {
+      grid-column: 1;
+      grid-row: 3;
+      min-height: 190px;
+    }
+
+    .caption-chunk {
+      position: absolute;
+      left: 70px;
+      right: 70px;
+      bottom: 132px;
+      z-index: 3;
+      min-height: 156px;
     }
   </style>
 </head>
