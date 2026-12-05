@@ -320,6 +320,16 @@
   .sys-arrows { position: absolute; inset: 0; width: 100%; height: 100%; pointer-events: none; overflow: visible; }
   .sys-arrows .flow { fill: none; stroke: #b68b56; stroke-width: 6; stroke-linecap: round; }
   .sys-arrows marker path { fill: #b68b56; stroke: none; }
+  /* 第 8 頁問題與解法：和第 2 頁同一套圖卡（圖示、編號、分類），上半是問題、下半是解法 */
+  .fix-map { display: grid; grid-template-columns: repeat(3, 1fr); gap: 30px 34px; margin: 6px 38px 0; }
+  .fix-tile { display: flex; flex-direction: column; gap: 12px; min-height: 362px; padding: 20px 22px 22px; box-sizing: border-box;
+    background: #fffaf0; border: 3px solid #765d43; border-radius: 18px 14px 20px 15px; box-shadow: 7px 8px 0 rgba(101,73,45,.10); }
+  .fix-tile header { display: flex; align-items: center; gap: 14px; }
+  .fix-tile h3 { margin: 0; font-size: 31px; line-height: 1.2; font-weight: 900; color: #40352c; }
+  .fix-solve { display: flex; gap: 12px; align-items: flex-start; padding-top: 12px; border-top: 3px dashed #d9c3a0; }
+  .fix-solve .sys-chip { flex: none; margin-top: 2px; background: #d5f0e6; border-color: #1f9d73; }
+  .fix-solve p { margin: 0; font-size: 28px; line-height: 1.4; font-weight: 650; color: #40352c; text-align: start; line-break: strict; }
+  .sys-icon.act-view { background: #7a55c9; }
   /* 字級放大：投影時最小的內文也要看得清楚（約 28px 以上） */
   .wire-caption { font-size: 30px; }
   .flow-wire .wire-card p { font-size: 30px; }
@@ -508,9 +518,11 @@
         <tr><td>115-1 課程停修／迷因版</td><td>40 秒</td><td>2 / 2</td><td>0.87</td><td>0.78</td></tr>
         <tr><td>115-1 畢業離校／正經版</td><td>27 秒</td><td>2 / 2</td><td>0.83</td><td>0.72</td></tr>
         <tr><td>115-1 畢業離校／迷因版</td><td>24 秒</td><td>2 / 2</td><td>0.76</td><td>0.52</td></tr>
+        <tr><td>麗寶樂園冒險日（Outlook 信）／正經版</td><td>37 秒</td><td>3 / 3</td><td>0.85</td><td>0.69</td></tr>
+        <tr><td>麗寶樂園冒險日（Outlook 信）／迷因版</td><td>40 秒</td><td>3 / 3</td><td>0.87</td><td>0.77</td></tr>
       </tbody>
     </table>
-    <p class="wire-caption">原句保留：影片用到的截止日與資格，是否一字不差出現在台詞。語音分數是輔助，重點有沒有找對以逐項核對表為準。</p>
+    <p class="wire-caption">原句保留：影片用到的重點原句，是否一字不差出現在台詞。語音分數是輔助，重點有沒有找對以逐項核對表為準；Outlook 信件沒有答案表，只算這兩項。</p>
   </section>
 
   <section class="slide wire-slide">
@@ -532,13 +544,31 @@
   <section class="slide wire-slide">
     <div class="series-tag">追庚・成果報告</div>
     <h2><span class="wire-num">8</span> 遇到的問題與解法</h2>
-    <div class="fix-grid">
-      <div class="fix-card"><p class="q">學校 AIR 平台不支援生圖</p><p class="a">組員改用自己的 Codex 與 ChatGPT 生圖（主辦同意），再由隊長放進專案；圖裡不放任何文字。</p></div>
-      <div class="fix-card"><p class="q">公告文字有「外觀一樣、編碼不同」的字</p><p class="a">離、領、利等相容字與不換行空白，比對前先做 NFKC 再去空白，避免誤判找不到出處。</p></div>
-      <div class="fix-card"><p class="q">BreezyVoice 長句生成停不下來</p><p class="a">75 字的句子卡住 5 分鐘、塞滿顯卡記憶體；改在標點與連接詞處拆成 30 字內再接回。</p></div>
-      <div class="fix-card"><p class="q">語音轉文字陷入重複</p><p class="a">整段送 Whisper 會輸出「達達達…」；改成照時間檔一句一句轉，ROUGE-L 從 0.30–0.68 提升到 0.50–0.87。</p></div>
-      <div class="fix-card"><p class="q">畫面字太多</p><p class="a">台詞只講重點（每支 4 到 5 句），字幕跟著語音分段，長原文在標點後分行。</p></div>
-      <div class="fix-card"><p class="q">動畫特效讓影片輸出卡住</p><p class="a">加入 GSAP 特效後輸出停在啟動瀏覽器；凍結前先拿掉，確保影片一定做得出來。</p></div>
+    <div class="fix-map">
+      <article class="fix-tile">
+        <header><span class="sys-icon act-ext"><svg viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="14" rx="2"/><circle cx="9" cy="10" r="1.6"/><path d="M4 18l5-5 4 4 3-3 4 4"/></svg></span><div><span class="sys-num">問題 1 · 素材</span><h3>學校 AIR 平台不支援生圖</h3></div></header>
+        <div class="fix-solve"><span class="sys-chip">解法</span><p>組員改用自己的 Codex 與 ChatGPT 生圖（主辦同意），由隊長放進專案；圖裡不放任何文字。</p></div>
+      </article>
+      <article class="fix-tile">
+        <header><span class="sys-icon act-code"><svg viewBox="0 0 24 24"><path d="M3 18l4-12 4 12M4.5 14h5"/><path d="M14 10h7M14 14h7"/></svg></span><div><span class="sys-num">問題 2 · 出處比對</span><h3>外觀一樣、編碼不同的字</h3></div></header>
+        <div class="fix-solve"><span class="sys-chip">解法</span><p>離、領、利等相容字與不換行空白，比對前先做 NFKC 再去空白，避免誤判找不到出處。</p></div>
+      </article>
+      <article class="fix-tile">
+        <header><span class="sys-icon act-gpu"><svg viewBox="0 0 24 24"><path d="M4 10v4M8 7v10M12 4v16M16 8v8M20 11v2"/></svg></span><div><span class="sys-num">問題 3 · 語音</span><h3>BreezyVoice 長句停不下來</h3></div></header>
+        <div class="fix-solve"><span class="sys-chip">解法</span><p>75 字的句子卡住 5 分鐘、塞滿顯卡記憶體；改在標點與連接詞處拆成 30 字內再接回。</p></div>
+      </article>
+      <article class="fix-tile">
+        <header><span class="sys-icon act-ai"><svg viewBox="0 0 24 24"><path d="M5 5h14v10H9l-4 4z"/><path d="M9 9h6M9 12h4"/></svg></span><div><span class="sys-num">問題 4 · 語音轉文字</span><h3>轉回文字陷入重複</h3></div></header>
+        <div class="fix-solve"><span class="sys-chip">解法</span><p>整段送 Whisper 會輸出「達達達…」；改成一句一句轉，ROUGE-L 從 0.30–0.68 提升到 0.50–0.87。</p></div>
+      </article>
+      <article class="fix-tile">
+        <header><span class="sys-icon act-view"><svg viewBox="0 0 24 24"><rect x="5" y="3" width="14" height="18" rx="2"/><path d="M8.5 8h7M8.5 12h7M8.5 16h4"/></svg></span><div><span class="sys-num">問題 5 · 畫面</span><h3>畫面字太多、切段奇怪</h3></div></header>
+        <div class="fix-solve"><span class="sys-chip">解法</span><p>台詞只講重點（每支 4 到 5 句）；字幕平均切段，原文框長段落左右對齊、自然換行。</p></div>
+      </article>
+      <article class="fix-tile">
+        <header><span class="sys-icon act-code"><svg viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="M10 9.5v5l4.5-2.5z"/></svg></span><div><span class="sys-num">問題 6 · 影片輸出</span><h3>動畫特效讓輸出卡住</h3></div></header>
+        <div class="fix-solve"><span class="sys-chip">解法</span><p>加入 GSAP 特效後輸出停在啟動瀏覽器；凍結前先拿掉，確保影片一定做得出來。</p></div>
+      </article>
     </div>
   </section>
 
