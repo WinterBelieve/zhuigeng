@@ -1,0 +1,489 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=1920, initial-scale=1.0">
+<title>追庚・成果報告</title>
+<style>
+  @page { size: 1920px 1080px; margin: 0; }
+  * { box-sizing: border-box; }
+  html, body {
+    margin: 0;
+    padding: 0;
+    width: 100%;
+    min-height: 100%;
+    font-family: "Microsoft JhengHei", "Noto Sans TC", sans-serif;
+    color: #3d342d;
+    background: #e9d9bb;
+  }
+  body { overflow-x: hidden; --fit: 1; }
+  .slide {
+    position: relative;
+    width: 1920px;
+    height: 1080px;
+    left: 50%;
+    margin-left: -960px;
+    margin-bottom: calc(1080px * (var(--fit) - 1));
+    transform: scale(var(--fit));
+    transform-origin: center top;
+    overflow: hidden;
+    page-break-after: always;
+    break-after: page;
+    background-color: #f3e8d2;
+    background-image:
+      radial-gradient(circle at 16% 22%, rgba(126,92,50,.075) 0 1px, transparent 1.5px),
+      radial-gradient(circle at 78% 64%, rgba(126,92,50,.055) 0 1px, transparent 1.5px),
+      repeating-linear-gradient(0deg, rgba(117,83,42,.025) 0 1px, transparent 1px 5px),
+      repeating-linear-gradient(90deg, rgba(255,255,255,.18) 0 1px, transparent 1px 7px),
+      linear-gradient(135deg, #f6ecd9 0%, #ead8b9 100%);
+  }
+  .slide::before, .slide::after {
+    content: "";
+    position: absolute;
+    pointer-events: none;
+    opacity: .32;
+  }
+  .slide::before {
+    width: 520px; height: 520px; right: -160px; top: -180px;
+    border: 3px solid #bd9870; border-radius: 48% 52% 45% 55%; transform: rotate(17deg);
+  }
+  .slide::after {
+    width: 380px; height: 380px; left: -180px; bottom: -160px;
+    border: 3px solid #bd9870; border-radius: 50%; transform: rotate(-24deg);
+  }
+  .series-tag {
+    position: absolute; top: 58px; right: 78px; z-index: 5;
+    padding: 13px 25px 15px; color: #5d4733; background: #f1c94e;
+    border: 3px solid #574332; border-radius: 7px 11px 8px 6px;
+    font-size: 30px; font-weight: 800; letter-spacing: 2px; transform: rotate(2deg);
+    box-shadow: 5px 6px 0 rgba(88,62,39,.14);
+  }
+  .scribble {
+    position: absolute; fill: none; stroke: #b68b56; stroke-width: 7;
+    stroke-linecap: round; stroke-linejoin: round; opacity: .74;
+  }
+  .cover-content { position: absolute; left: 180px; top: 205px; z-index: 2; }
+  .cover-kicker {
+    display: inline-block; margin-bottom: 32px; padding: 10px 23px; color: #6a5136;
+    border: 3px solid #6a5136; border-radius: 50% 44% 48% 53%; font-size: 34px;
+    font-weight: 700; transform: rotate(-2deg);
+  }
+  h1 { margin: 0; color: #40352c; font-size: 164px; line-height: 1; letter-spacing: 11px; font-weight: 900; }
+  .cover-subtitle {
+    position: relative; display: inline-block; margin-top: 42px; font-size: 66px;
+    line-height: 1.25; font-weight: 800; z-index: 1;
+  }
+  .cover-subtitle::after {
+    content: ""; position: absolute; left: -13px; right: -17px; bottom: 4px; height: 24px;
+    background: #f4d45d; opacity: .82; transform: rotate(-1.5deg); z-index: -1;
+  }
+  .cover-description { margin: 58px 0 0 7px; font-size: 46px; line-height: 1.45; font-weight: 600; letter-spacing: 1px; }
+  .cover-footer { position: absolute; left: 185px; bottom: 83px; z-index: 3; font-size: 38px; font-weight: 600; letter-spacing: 1px; color: #665342; }
+  .cover-note {
+    position: absolute; right: 235px; bottom: 185px; width: 430px; min-height: 260px;
+    padding: 54px 38px 32px; background: #f4d867; border: 3px solid rgba(91,69,42,.72);
+    box-shadow: 12px 14px 0 rgba(92,67,40,.12); transform: rotate(5deg);
+  }
+  .cover-note::before, .sticky-note::before {
+    content: ""; position: absolute; top: -22px; left: 50%; width: 98px; height: 40px;
+    background: rgba(219,180,94,.63); transform: translateX(-50%) rotate(-3deg);
+  }
+  .cover-note p { margin: 0; font-size: 42px; line-height: 1.55; font-weight: 800; }
+  .cover-doodle { position: absolute; right: 180px; top: 270px; width: 470px; height: 330px; }
+  .page-two { padding: 70px 108px 70px; }
+  .page-two h2 {
+    position: relative; display: inline-block; margin: 78px 0 58px 38px;
+    font-size: 108px; line-height: 1.1; letter-spacing: 4px; font-weight: 900;
+  }
+  .page-two h2::after {
+    content: ""; position: absolute; left: 5px; right: -26px; bottom: -8px; height: 27px;
+    background: #f2d154; z-index: -1; transform: rotate(-1.2deg);
+  }
+  .columns { display: grid; grid-template-columns: 1fr 1fr; gap: 54px; margin: 0 38px; }
+  .panel {
+    position: relative; min-height: 430px; padding: 24px 28px 20px;
+    background: rgba(255,249,233,.56); border: 4px solid #765d43;
+    border-radius: 19px 13px 22px 15px; box-shadow: 8px 10px 0 rgba(101,73,45,.11);
+  }
+  .panel.problem { transform: rotate(-.55deg); }
+  .panel.method { transform: rotate(.55deg); }
+  .panel h3 {
+    display: inline-block; margin: 0 0 18px; padding: 9px 25px 12px; color: #4d3b2d;
+    background: #f3ce55; border: 3px solid #5b4735; border-radius: 8px 11px 7px 9px;
+    font-size: 53px; line-height: 1; font-weight: 900;
+  }
+  .panel p { margin: 0; font-size: 43px; line-height: 1.15; font-weight: 600; letter-spacing: .5px; }
+  .highlight { position: relative; z-index: 0; white-space: nowrap; }
+  .highlight::before {
+    content: ""; position: absolute; left: -5px; right: -5px; bottom: 4px; height: 24px;
+    background: rgba(250,213,67,.72); transform: rotate(-1deg); z-index: -1;
+  }
+  .sticky-note {
+    position: relative; margin: 25px 112px 0; min-height: 150px; padding: 25px 38px 20px;
+    background: #f5d660; border: 3px solid #675039; box-shadow: 11px 13px 0 rgba(94,68,39,.13); transform: rotate(-.7deg);
+  }
+  .sticky-note strong { font-size: 43px; font-weight: 900; margin-right: 15px; }
+  .sticky-note span { font-size: 40px; line-height: 1.3; font-weight: 650; }
+  .doodle-corner { position: absolute; right: 45px; bottom: 35px; width: 190px; height: 125px; }
+  .standard-slide { padding: 70px 108px 70px; }
+  .standard-slide h2 {
+    position: relative; display: inline-block; margin: 72px 0 58px 38px;
+    font-size: 108px; line-height: 1.1; letter-spacing: 4px; font-weight: 900;
+  }
+  .standard-slide h2::after {
+    content: ""; position: absolute; left: 5px; right: -26px; bottom: -8px; height: 27px;
+    background: #f2d154; z-index: -1; transform: rotate(-1.2deg);
+  }
+  .step-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 42px; margin: 0 38px; }
+  .step-card {
+    position: relative; min-height: 425px; padding: 34px 38px 30px;
+    background: rgba(255,249,233,.62); border: 4px solid #765d43;
+    border-radius: 19px 13px 22px 15px; box-shadow: 8px 10px 0 rgba(101,73,45,.11);
+  }
+  .step-card:nth-child(1) { transform: rotate(-.6deg); }
+  .step-card:nth-child(2) { transform: rotate(.4deg); }
+  .step-card:nth-child(3) { transform: rotate(-.45deg); }
+  .step-card h3 {
+    display: inline-block; margin: 0 0 28px; padding: 10px 25px 13px;
+    color: #4d3b2d; background: #f3ce55; border: 3px solid #5b4735;
+    border-radius: 8px 11px 7px 9px; font-size: 48px; line-height: 1; font-weight: 900;
+  }
+  .step-card p { margin: 0; font-size: 40px; line-height: 1.38; font-weight: 650; }
+  .step-arrow { position: absolute; right: -58px; top: 190px; z-index: 3; color: #b68b56; font-size: 64px; font-weight: 900; }
+  .wide-note {
+    position: relative; margin: 48px 112px 0; min-height: 145px; padding: 30px 42px;
+    background: #f5d660; border: 3px solid #675039; box-shadow: 11px 13px 0 rgba(94,68,39,.13); transform: rotate(-.5deg);
+  }
+  .wide-note strong { font-size: 42px; font-weight: 900; margin-right: 20px; }
+  .wide-note span { font-size: 39px; line-height: 1.35; font-weight: 650; }
+  .result-grid { display: grid; grid-template-columns: 1.15fr .85fr; gap: 52px; margin: 0 38px; }
+  .result-panel {
+    min-height: 474px; padding: 34px 42px; background: rgba(255,249,233,.62);
+    border: 4px solid #765d43; border-radius: 18px 12px 22px 15px; box-shadow: 8px 10px 0 rgba(101,73,45,.11);
+  }
+  .result-panel h3 { margin: 0 0 26px; font-size: 48px; line-height: 1.1; font-weight: 900; }
+  .result-panel ul { margin: 0; padding-left: 1.05em; }
+  .result-panel li { margin: 0 0 20px; font-size: 35px; line-height: 1.3; font-weight: 650; }
+  .result-panel li::marker { color: #c28f2c; }
+  .team-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 34px 42px; margin: 0 38px; }
+  .team-card {
+    min-height: 250px; padding: 28px 36px; background: rgba(255,249,233,.62);
+    border: 4px solid #765d43; border-radius: 18px 12px 22px 15px; box-shadow: 8px 10px 0 rgba(101,73,45,.11);
+  }
+  .team-card h3 { margin: 0 0 8px; font-size: 43px; line-height: 1.1; font-weight: 900; }
+  .team-card .member-meta { margin: 0 0 16px; font-size: 25px; line-height: 1.25; color: #6a5136; font-weight: 700; }
+  .team-card p { margin: 0; font-size: 32px; line-height: 1.35; font-weight: 650; }
+  .codex-flow { display: grid; grid-template-columns: 1fr 1fr; gap: 42px; margin: 0 38px; }
+  .flow-box {
+    min-height: 210px; padding: 30px 36px; background: rgba(255,249,233,.62);
+    border: 4px solid #765d43; border-radius: 18px 12px 22px 15px; box-shadow: 8px 10px 0 rgba(101,73,45,.11);
+  }
+  .flow-box h3 { margin: 0 0 16px; font-size: 41px; font-weight: 900; }
+  .flow-box p { margin: 0; font-size: 31px; line-height: 1.35; font-weight: 650; }
+  .limit-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 42px; margin: 0 38px; }
+  .limit-card { min-height: 410px; padding: 34px 42px; background: rgba(255,249,233,.62); border: 4px solid #765d43; border-radius: 18px 12px 22px 15px; box-shadow: 8px 10px 0 rgba(101,73,45,.11); }
+  .limit-card h3 { margin: 0 0 26px; font-size: 47px; font-weight: 900; }
+  .limit-card p { margin: 0; font-size: 34px; line-height: 1.45; font-weight: 650; }
+  /* Layout refinement based on the supplied six-panel wireframe. */
+  .wire-slide { padding: 70px 108px 70px; }
+  .wire-slide h2 { position: relative; display: inline-block; margin: 72px 0 44px 38px; font-size: 92px; line-height: 1.05; letter-spacing: 3px; font-weight: 900; }
+  .wire-slide h2::after { content: ""; position: absolute; left: 4px; right: -24px; bottom: -8px; height: 22px; background: #f2d154; z-index: -1; transform: rotate(-1deg); }
+  .wire-card { background: rgba(255,249,233,.68); border: 3px solid #765d43; border-radius: 16px 12px 18px 13px; box-shadow: 7px 8px 0 rgba(101,73,45,.10); }
+  .wire-card-head { display: flex; align-items: center; gap: 18px; margin-bottom: 22px; }
+  .wire-num { display: inline-grid; place-items: center; width: 48px; height: 48px; border-radius: 50%; background: #2f65d9; color: white; font-size: 26px; font-weight: 900; flex: 0 0 auto; }
+  .wire-card h3 { margin: 0; color: #40352c; font-size: 39px; line-height: 1.1; font-weight: 900; }
+  .wire-caption { margin: 18px 38px 0; font-size: 25px; line-height: 1.35; color: #665342; font-weight: 650; }
+  .wire-placeholder { display: grid; place-items: center; text-align: center; color: #665342; background: #dfe5ee; border: 3px solid #b68b56; font-size: 27px; line-height: 1.25; font-weight: 700; }
+  .wire-placeholder.dark { background: #8aa6c8; color: #fff9e9; }
+  .problem-wire { display: grid; grid-template-columns: 1fr .78fr; gap: 28px; margin: 0 38px; align-items: stretch; }
+  .problem-copy { padding: 34px 36px; min-height: 390px; }
+  .problem-copy p { margin: 0; font-size: 35px; line-height: 1.48; font-weight: 650; }
+  .problem-copy .highlight { white-space: normal; }
+  .problem-shot { min-height: 390px; }
+  .flow-wire { display: grid; grid-template-columns: repeat(3, 1fr); gap: 58px; margin: 0 38px; }
+  .flow-wire .wire-card { position: relative; padding: 26px 22px 20px; min-height: 420px; }
+  .flow-wire .wire-card:not(:last-child)::after { content: "→"; position: absolute; right: -49px; top: 185px; color: #b68b56; font-size: 54px; font-weight: 900; }
+  .flow-shot { height: 260px; margin-top: 8px; }
+  .flow-wire .wire-card p { margin: 18px 6px 0; font-size: 25px; line-height: 1.35; font-weight: 650; }
+  .result-wire { display: grid; grid-template-columns: 1.2fr .8fr; gap: 28px; margin: 0 38px; }
+  .result-main-shot { min-height: 390px; }
+  .result-side { display: grid; gap: 20px; }
+  .result-side .wire-placeholder { min-height: 185px; }
+  .member-table { width: calc(100% - 76px); margin: 0 38px; border-collapse: separate; border-spacing: 0; overflow: hidden; border: 3px solid #765d43; border-radius: 14px; background: rgba(255,249,233,.68); font-size: 27px; }
+  .member-table th, .member-table td { padding: 18px 20px; border-right: 2px solid #bca88f; border-bottom: 2px solid #bca88f; text-align: left; vertical-align: middle; }
+  .member-table th { color: #4d3b2d; background: #f3ce55; font-weight: 900; }
+  .member-table tr:last-child td { border-bottom: 0; }
+  .member-table th:last-child, .member-table td:last-child { border-right: 0; }
+  .member-table td { font-weight: 650; }
+  .codex-wire { display: grid; grid-template-columns: 1.05fr .95fr; gap: 28px; margin: 0 38px; }
+  .codex-copy { padding: 28px 34px; min-height: 390px; }
+  .codex-copy h3 { margin: 0 0 18px; font-size: 39px; font-weight: 900; }
+  .codex-copy p { margin: 0 0 16px; font-size: 28px; line-height: 1.35; font-weight: 650; }
+  .codex-shot { min-height: 390px; }
+  .limit-wire { display: grid; grid-template-columns: 1fr 1fr; gap: 28px; margin: 0 38px; }
+  .limit-wire .wire-card { min-height: 390px; padding: 32px 34px; }
+  .limit-wire p { margin: 0; font-size: 31px; line-height: 1.45; font-weight: 650; }
+  .shot { overflow: hidden; padding: 0; background: #fff; }
+  .shot-img { display: block; width: 100%; height: 100%; object-fit: cover; }
+  .result-wire .result-main-shot { height: 640px; min-height: 0; }
+  .result-side .shot { height: 310px; min-height: 0; }
+  .member-table th:nth-child(-n+3), .member-table td:nth-child(-n+3) { white-space: nowrap; }
+  .pipe-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 34px 46px; margin: 8px 38px 0; }
+  .pipe-step { position: relative; min-height: 250px; padding: 24px 26px; background: rgba(255,249,233,.68); border: 3px solid #765d43; border-radius: 16px 12px 18px 13px; box-shadow: 7px 8px 0 rgba(101,73,45,.10); }
+  .pipe-step:not(:nth-child(4n))::after { content: "→"; position: absolute; right: -40px; top: 86px; color: #b68b56; font-size: 44px; font-weight: 900; }
+  .pipe-step h3 { margin: 0 0 12px; font-size: 34px; font-weight: 900; color: #40352c; }
+  .pipe-step .tag { display: inline-block; margin-bottom: 10px; padding: 3px 14px; border-radius: 999px; background: #f3ce55; font-size: 22px; font-weight: 800; color: #4d3b2d; }
+  .pipe-step p { margin: 0; font-size: 25px; line-height: 1.38; font-weight: 650; }
+  .demo-wire { display: grid; grid-template-columns: 1.1fr .9fr; gap: 28px; margin: 0 38px; }
+  .demo-steps { padding: 30px 38px; }
+  .demo-steps ol { margin: 0; padding-left: 1.2em; }
+  .demo-steps li { margin: 0 0 16px; font-size: 31px; line-height: 1.35; font-weight: 650; }
+  .demo-side { padding: 30px 34px; }
+  .demo-side h3 { margin: 0 0 14px; font-size: 34px; font-weight: 900; }
+  .demo-side p { margin: 0 0 14px; font-size: 24px; line-height: 1.4; font-weight: 650; word-break: break-all; }
+  .score-table { width: calc(100% - 76px); margin: 0 38px; border-collapse: separate; border-spacing: 0; overflow: hidden; border: 3px solid #765d43; border-radius: 14px; background: rgba(255,249,233,.72); font-size: 29px; }
+  .score-table th, .score-table td { padding: 15px 20px; border-right: 2px solid #bca88f; border-bottom: 2px solid #bca88f; text-align: center; }
+  .score-table th { background: #f3ce55; color: #4d3b2d; font-weight: 900; }
+  .score-table td:first-child, .score-table th:first-child { text-align: left; }
+  .score-table tr:last-child td { border-bottom: 0; }
+  .score-table th:last-child, .score-table td:last-child { border-right: 0; }
+  .score-table td { font-weight: 650; }
+  .result-side { grid-template-columns: 1fr 1fr; }
+  .result-side .shot { height: 640px; }
+  /* 截圖完整顯示、不被框線裁掉 */
+  .flow-shot { height: 560px !important; }
+  .shot { background: #fffaf0; }
+  .shot .shot-img { object-fit: contain; }
+  .problem-shot { min-height: 560px; }
+  .codex-shot { min-height: 470px; }
+  .flow-wire .wire-card { min-height: 0; }
+  .timeline { display: grid; grid-template-columns: repeat(8, 1fr); gap: 18px; margin: 30px 38px 0; position: relative; }
+  .timeline::before { content: ""; position: absolute; left: 0; right: 0; top: 38px; height: 6px; background: #d8b66a; border-radius: 3px; }
+  .tl-item { position: relative; padding-top: 74px; }
+  .tl-item::before { content: ""; position: absolute; top: 26px; left: 50%; width: 30px; height: 30px; margin-left: -15px; border-radius: 50%; background: #2f65d9; border: 5px solid #f3e8d2; }
+  .tl-time { display: block; text-align: center; font-size: 30px; font-weight: 900; color: #40352c; margin-bottom: 12px; }
+  .tl-card { min-height: 330px; padding: 18px 18px; background: rgba(255,249,233,.72); border: 3px solid #765d43; border-radius: 14px; }
+  .tl-card p { margin: 0; font-size: 23px; line-height: 1.4; font-weight: 650; }
+  .fix-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 20px 30px; margin: 0 38px; }
+  .fix-card { padding: 18px 26px; background: rgba(255,249,233,.72); border: 3px solid #765d43; border-radius: 14px; }
+  .fix-card .q { margin: 0 0 8px; font-size: 26px; font-weight: 900; color: #a2421a; }
+  .fix-card .a { margin: 0; font-size: 24px; line-height: 1.38; font-weight: 650; }
+  @media print {
+    html, body { width: 1920px; min-height: auto; }
+    .slide { left: auto; margin-left: 0; margin-bottom: 0; transform: none; page-break-after: always; break-after: page; }
+    .slide:last-child { page-break-after: auto; break-after: auto; }
+  }
+</style>
+</head>
+<body>
+  <section class="slide">
+    <div class="series-tag">追庚・成果報告</div>
+    <svg class="scribble cover-doodle" viewBox="0 0 470 330" aria-hidden="true">
+      <path d="M38 235 C75 183,100 163,145 131 C190 99,236 91,273 107 C318 126,342 165,394 174" />
+      <path d="M376 150 L410 177 L369 192" /><path d="M102 267 C158 291,246 301,330 272" />
+      <path d="M178 56 C188 38,206 28,226 38" /><path d="M160 76 L145 50 M247 72 L263 47" />
+      <circle cx="216" cy="170" r="37" /><path d="M198 164 L209 175 L235 148" />
+    </svg>
+    <div class="cover-content">
+      <div class="cover-kicker">庚新の世代</div>
+      <h1>追庚</h1>
+      <div class="cover-subtitle">公告重點，一滑就懂</div>
+      <p class="cover-description">把校園公告做成約 30 秒的直式短影音</p>
+    </div>
+    <div class="cover-note"><p>重點<br>一眼找到</p></div>
+    <div class="cover-footer">庚新の世代｜長庚大學 Codex 跨域創造黑客松 決賽｜2026/12/05</div>
+  </section>
+
+  <section class="slide wire-slide">
+    <div class="series-tag">追庚・成果報告</div>
+    <h2><span class="wire-num">1</span> 問題與應用價值</h2>
+    <div class="problem-wire">
+      <article class="wire-card problem-copy">
+        <div class="wire-card-head"><h3>問題與用途</h3></div>
+        <p>校園公告的<span class="highlight">截止日、申請資格</span>，常藏在長篇內文和 PDF 附件裡，學生不容易一眼找到，也容易錯過。</p>
+        <p style="margin-top:22px">在公告頁按一下，瀏覽器擴充功能就把公告做成短影音；截止日與資格照原文、一字不改，並標出在內文或附件第幾頁。</p>
+      </article>
+      <div class="wire-card shot problem-shot"><img class="shot-img" src="assets/announcement.png" alt="長庚大學公告頁：清寒優秀學生勵學獎學金" style="object-position:center top"></div>
+    </div>
+    <p class="wire-caption">有迷因版和正經版兩種風格；看完可以跳回原文。</p>
+  </section>
+
+  <section class="slide wire-slide">
+    <div class="series-tag">追庚・成果報告</div>
+    <h2><span class="wire-num">2</span> 系統怎麼運作</h2>
+    <div class="pipe-grid">
+      <article class="pipe-step"><span class="tag">擴充功能</span><h3>面板讀頁面</h3><p>讀公告頁本文、PDF 附件連結；也能讀 Outlook 信件</p></article>
+      <article class="pipe-step"><span class="tag">本機後端</span><h3>排隊與進度</h3><p>127.0.0.1:8765，一次做一支，做過的直接沿用</p></article>
+      <article class="pipe-step"><span class="tag">read</span><h3>逐頁文字</h3><p>內文記第 0 頁，PDF 附件逐頁抽文字並標頁碼</p></article>
+      <article class="pipe-step"><span class="tag">facts</span><h3>找重點</h3><p>AIR 平台 AI 找截止日、資格；程式逐字確認出現在標示頁</p></article>
+      <article class="pipe-step"><span class="tag">script</span><h3>寫台詞</h3><p>AI 只寫口語引導，重點用代號，程式換回原文、轉成念法</p></article>
+      <article class="pipe-step"><span class="tag">voice</span><h3>BreezyVoice 語音</h3><p>聯發科模型常駐在 RTX 4080，一句一句合成並量長度</p></article>
+      <article class="pipe-step"><span class="tag">cards＋render</span><h3>字卡與影片</h3><p>HyperFrames 排字卡、原文框、出處，輸出 1080×1920 MP4</p></article>
+      <article class="pipe-step"><span class="tag">transcribe＋check</span><h3>驗證</h3><p>語音轉回文字算分數，重點和答案表逐項核對</p></article>
+    </div>
+    <p class="wire-caption">截止日與資格全程不讓 AI 改寫：原文由程式從公告搬到畫面，並標出內文或附件第幾頁。</p>
+  </section>
+
+  <section class="slide wire-slide">
+    <div class="series-tag">追庚・成果報告</div>
+    <h2><span class="wire-num">3</span> 核心功能實際操作</h2>
+    <div class="flow-wire">
+      <article class="wire-card">
+        <div class="wire-card-head"><h3>面板</h3></div>
+        <div class="shot flow-shot"><img class="shot-img" src="assets/panel.png" alt="追庚側邊面板：重點與出處" style="object-position:center top"></div>
+        <p>在公告頁按一下，啟動瀏覽器擴充功能。</p>
+      </article>
+      <article class="wire-card">
+        <div class="wire-card-head"><h3>影片</h3></div>
+        <div class="shot flow-shot"><img class="shot-img" src="assets/video_flow.png" alt="迷因版短影音畫面" style="object-position:center 35%"></div>
+        <p>生成約 30 秒直式短影音，提供正經版與迷因版。</p>
+      </article>
+      <article class="wire-card">
+        <div class="wire-card-head"><h3>回到原文</h3></div>
+        <div class="shot flow-shot"><img class="shot-img" src="assets/jumpback.png" alt="跳回公告原文的資格段落" style="object-position:left top"></div>
+        <p>看完可以跳回原文，保留查證路徑。</p>
+      </article>
+    </div>
+  </section>
+
+  <section class="slide wire-slide">
+    <div class="series-tag">追庚・成果報告</div>
+    <h2><span class="wire-num">4</span> 現場 Demo</h2>
+    <div class="demo-wire">
+      <article class="wire-card demo-steps">
+        <div class="wire-card-head"><h3>操作流程</h3></div>
+        <ol>
+          <li>打開長庚公告頁（獎學金、停修、畢業）</li>
+          <li>點工具列的貓咪，面板自動顯示截止日、資格與出處</li>
+          <li>選正經版或迷因版，按「產生短影音」並播放</li>
+          <li>點「跳回原文」，回到公告或附件那一頁</li>
+          <li>打開 Outlook 信件，同樣一鍵產生（現場約 4 到 6 分鐘）</li>
+        </ol>
+      </article>
+      <article class="wire-card demo-side">
+        <h3>展示用公告</h3>
+        <p>清寒優秀學生勵學獎學金（12/11 截止）</p>
+        <p>115-1 申請課程停修（11/2–12/11）</p>
+        <p>115-1 大學部畢業生離校手續（2/12 截止）</p>
+        <p>國際處麗寶樂園跨文化冒險日（Outlook 信件）</p>
+      </article>
+    </div>
+    <p class="wire-caption">做過的公告會直接沿用結果；沒做過的公告，面板一路顯示讀取、找重點、語音、輸出的進度。</p>
+  </section>
+
+  <section class="slide wire-slide">
+    <div class="series-tag">追庚・成果報告</div>
+    <h2><span class="wire-num">5</span> 當天完成成果及驗證方式</h2>
+    <div class="result-wire">
+      <div class="wire-card shot result-main-shot"><img class="shot-img" src="assets/report_table.png" alt="核對結果頁：逐項核對與分數" style="object-position:center top"></div>
+      <div class="result-side">
+        <div class="wire-card shot"><img class="shot-img" src="assets/video_formal.png" alt="正經版影片截圖" style="object-position:center 30%"></div>
+        <div class="wire-card shot"><img class="shot-img" src="assets/video_meme.png" alt="迷因版影片截圖" style="object-position:center 30%"></div>
+      </div>
+    </div>
+    <p class="wire-caption">核對結果頁：把找到的重點和人工整理的答案表逐項核對；語音轉回文字後，再和台詞比對。</p>
+  </section>
+
+  <section class="slide wire-slide">
+    <div class="series-tag">追庚・成果報告</div>
+    <h2><span class="wire-num">6</span> 驗證數字</h2>
+    <table class="score-table">
+      <thead><tr><th>公告／風格</th><th>片長</th><th>原句整段保留</th><th>語音對台詞 ROUGE-L</th><th>BLEU</th></tr></thead>
+      <tbody>
+        <tr><td>清寒勵學獎學金／正經版</td><td>40 秒</td><td>3 / 3</td><td>0.85</td><td>0.68</td></tr>
+        <tr><td>清寒勵學獎學金／迷因版</td><td>43 秒</td><td>3 / 3</td><td>0.81</td><td>0.66</td></tr>
+        <tr><td>115-1 課程停修／正經版</td><td>42 秒</td><td>2 / 2</td><td>0.50</td><td>0.32</td></tr>
+        <tr><td>115-1 課程停修／迷因版</td><td>40 秒</td><td>2 / 2</td><td>0.87</td><td>0.78</td></tr>
+        <tr><td>115-1 畢業離校／正經版</td><td>27 秒</td><td>2 / 2</td><td>0.83</td><td>0.72</td></tr>
+        <tr><td>115-1 畢業離校／迷因版</td><td>24 秒</td><td>2 / 2</td><td>0.76</td><td>0.52</td></tr>
+      </tbody>
+    </table>
+    <p class="wire-caption">原句保留：影片用到的截止日與資格，是否一字不差出現在台詞。語音分數是輔助，重點有沒有找對以逐項核對表為準。</p>
+  </section>
+
+  <section class="slide wire-slide">
+    <div class="series-tag">追庚・成果報告</div>
+    <h2><span class="wire-num">7</span> 製作過程</h2>
+    <div class="timeline">
+      <div class="tl-item"><span class="tl-time">09:00</span><div class="tl-card"><p>全隊確認資料格式；確認 AIR 金鑰與 16 個模型可用</p></div></div>
+      <div class="tl-item"><span class="tl-time">09:40</span><div class="tl-card"><p>三則公告的答案表與範例資料夾完成，逐句確認出現在標示頁</p></div></div>
+      <div class="tl-item"><span class="tl-time">10:30</span><div class="tl-card"><p>讀公告與 PDF 附件、面板雛形、字卡版面合進主線</p></div></div>
+      <div class="tl-item"><span class="tl-time">11:00</span><div class="tl-card"><p>找重點與核對完成；台詞 AI 版通過檢查；決定用 BreezyVoice</p></div></div>
+      <div class="tl-item"><span class="tl-time">11:40</span><div class="tl-card"><p>第一支有聲影片完成；接著做完三則公告、兩種風格共 6 支</p></div></div>
+      <div class="tl-item"><span class="tl-time">12:00</span><div class="tl-card"><p>本機後端接上面板；語音轉文字評分；Outlook 讀信</p></div></div>
+      <div class="tl-item"><span class="tl-time">12:30</span><div class="tl-card"><p>Outlook 信件實測：補上標題與結尾聯絡窗口，項目符號不再念出來</p></div></div>
+      <div class="tl-item"><span class="tl-time">13:00</span><div class="tl-card"><p>全部功能完成並推上主線，凍結功能，準備展示</p></div></div>
+    </div>
+    <p class="wire-caption">每位隊員在自己的分支開發，隊長在同步點合併進主線並在主機上整條跑一次。</p>
+  </section>
+
+  <section class="slide wire-slide">
+    <div class="series-tag">追庚・成果報告</div>
+    <h2><span class="wire-num">8</span> 遇到的問題與解法</h2>
+    <div class="fix-grid">
+      <div class="fix-card"><p class="q">學校 AIR 平台不支援生圖</p><p class="a">組員改用自己的 Codex 與 ChatGPT 生圖（主辦同意），再由隊長放進專案；圖裡不放任何文字。</p></div>
+      <div class="fix-card"><p class="q">公告文字有「外觀一樣、編碼不同」的字</p><p class="a">離、領、利等相容字與不換行空白，比對前先做 NFKC 再去空白，避免誤判找不到出處。</p></div>
+      <div class="fix-card"><p class="q">BreezyVoice 長句生成停不下來</p><p class="a">75 字的句子卡住 5 分鐘、塞滿顯卡記憶體；改在標點與連接詞處拆成 30 字內再接回。</p></div>
+      <div class="fix-card"><p class="q">語音轉文字陷入重複</p><p class="a">整段送 Whisper 會輸出「達達達…」；改成照時間檔一句一句轉，ROUGE-L 從 0.30–0.68 提升到 0.50–0.87。</p></div>
+      <div class="fix-card"><p class="q">畫面字太多</p><p class="a">台詞只講重點（每支 4 到 5 句），字幕跟著語音分段，長原文在標點後分行。</p></div>
+      <div class="fix-card"><p class="q">動畫特效讓影片輸出卡住</p><p class="a">加入 GSAP 特效後輸出停在啟動瀏覽器；凍結前先拿掉，確保影片一定做得出來。</p></div>
+    </div>
+  </section>
+
+  <section class="slide wire-slide">
+    <div class="series-tag">追庚・成果報告</div>
+    <h2><span class="wire-num">9</span> 跨系分工與貢獻</h2>
+    <table class="member-table">
+      <thead><tr><th>學號</th><th>姓名</th><th>系所年級</th><th>負責的部分</th></tr></thead>
+      <tbody>
+        <tr><td>D1300701</td><td>袁聖博</td><td>臨醫所 AI 組 博三甲</td><td>隊長，負責整合與 demo 主機：本機後端、台詞（固定句型與 AI 版）、BreezyVoice 語音、字卡與影片輸出、語音轉文字評分、答案表與範例資料，並合併各組員的分支（使用 Codex 與 Claude Code 協助開發）。</td></tr>
+        <tr><td>B1328023</td><td>沈品沅</td><td>AI 三甲</td><td>負責瀏覽器擴充功能開發、前後端串接、操作流程測試及操作說明撰寫。</td></tr>
+        <tr><td>B1328043</td><td>陳柏諺</td><td>AI 三甲</td><td>負責公告與附件文字擷取、AI 重點提取、內容核對、核對報告生成及圖像素材製作。</td></tr>
+        <tr><td>B1328027</td><td>黃葦倫</td><td>AI 三甲</td><td>負責迷因版風格設定、輸出截圖檢查、成果簡報製作及相關資料彙整。</td></tr>
+      </tbody>
+    </table>
+    
+  </section>
+
+  <section class="slide wire-slide">
+    <div class="series-tag">追庚・成果報告</div>
+    <h2><span class="wire-num">10</span> Codex 的運用與產出檢查</h2>
+    <div class="codex-wire">
+      <article class="wire-card codex-copy">
+        <div class="wire-card-head"><h3>Codex 怎麼用</h3></div>
+        <p><strong>開發：</strong>組員在自己的分支用 Codex 寫負責的部分；主機上的 Codex 寫 BreezyVoice 常駐語音、HyperFrames 字卡與影片輸出。</p>
+        <p><strong>生圖：</strong>學校平台不支援生圖，組員用自己的 Codex 與 ChatGPT 產生背景與角色圖，圖裡不放字。</p>
+        <p><strong>整合：</strong>隊長在同步點合併各分支，在主機整條跑一次。</p>
+        <p><strong>檢查：</strong>Codex 看影片截圖與字數；程式確認重點出現在標示頁；答案表逐項核對；語音轉回文字和台詞比對。</p>
+      </article>
+      <div class="wire-card shot codex-shot"><img class="shot-img" src="assets/report_scores.png" alt="核對結果：語音對台詞分數與原句保留" style="object-position:center top"></div>
+    </div>
+    <p class="wire-caption">保留跳回原文的路徑，讓產出可以回到公告查證。</p>
+  </section>
+
+  <section class="slide wire-slide">
+    <div class="series-tag">追庚・成果報告</div>
+    <h2><span class="wire-num">11</span> 目前限制與後續改善方向</h2>
+    <div class="limit-wire">
+      <article class="wire-card">
+        <div class="wire-card-head"><h3>目前限制</h3></div>
+        <p>旁白使用 BreezyVoice 官方範例語者；合成時間約為語音長度的 1.5 倍，一則新公告從按下到能播放要 4 到 6 分鐘，所以展示用公告事先產生。語音轉文字常把同音字聽錯，「有沒有念到」判斷偏嚴。AI 找重點仍可能漏項，因此保留答案表逐項核對。Outlook 讀信依賴網頁版結構。</p>
+      </article>
+      <article class="wire-card">
+        <div class="wire-card-head"><h3>後續改善</h3></div>
+        <p>「有沒有念到」改成比對日期與數字；開放隊員錄製自己的聲音；加入字卡動畫與逐句字幕特效；擴充更多公告類型與學校網站，並把答案表擴大成固定的測試集。</p>
+      </article>
+    </div>
+  </section>
+</body>
+<script>
+  (function () {
+    function fitSlides() {
+      var scale = Math.min(window.innerWidth / 1920, window.innerHeight / 1080);
+      document.body.style.setProperty('--fit', Math.max(0.35, scale));
+    }
+    window.addEventListener('resize', fitSlides);
+    fitSlides();
+  }());
+</script>
+</html>
