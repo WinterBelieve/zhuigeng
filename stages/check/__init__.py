@@ -69,6 +69,22 @@ def validate_inputs(facts: dict, answers: dict) -> None:
             raise ValueError(f"answers.items[{index}] 的 source 或 page 不合法。")
 
 
+def accepted_places(answer: dict) -> list:
+    """答案表承認的出處：主位置，加上 also_in 裡「同一句」的位置。
+
+    also_in 沒寫 text（或 text 和主句相同）表示同一句也出現在那裡；
+    寫了不同 text 的是另一種寫法，不算同一句，不在這裡承認。
+    """
+    places = [(answer["source"], answer["page"])]
+    for extra in answer.get("also_in") or []:
+        if not isinstance(extra, dict) or not isinstance(extra.get("source"), str) or type(extra.get("page")) is not int:
+            continue
+        text = extra.get("text")
+        if text is None or (answer["text"] is not None and normalized(text) == normalized(answer["text"])):
+            places.append((extra["source"], extra["page"]))
+    return places
+
+
 def closest_fact(answer: dict, facts: list, *, exact_only: bool = False) -> dict | None:
     pool = [fact for fact in facts if fact["type"] == answer["type"]
             and (answer["language"] == "any" or language_of(fact["text"]) == answer["language"])]
@@ -83,7 +99,7 @@ def closest_fact(answer: dict, facts: list, *, exact_only: bool = False) -> dict
         text = normalized(fact["text"])
         exact = text == expected
         ratio = SequenceMatcher(None, expected, text, autojunk=False).ratio()
-        correct_source = (fact["source"], fact["page"]) == (answer["source"], answer["page"])
+        correct_source = (fact["source"], fact["page"]) in accepted_places(answer)
         return exact, ratio, correct_source, fact["verified"], fact["origin"] == "ai"
     chosen = max(pool, key=rank)
     # 相似度只用來找出可能對應的那一項，絕不用來宣告內容一致。
@@ -192,10 +208,13 @@ def make_report(facts: dict, answers: dict, script: dict | None = None,
                 status, note = "未驗證", "以答案表提供重點，不計入 AI 擷取一致項數。"
             elif not fact["verified"]:
                 status, note = "找不到出處", "facts 的 verified 是 false，不能放入字卡或台詞。"
-            elif (fact["source"], fact["page"]) != (answer["source"], answer["page"]):
+            elif (fact["source"], fact["page"]) not in accepted_places(answer):
                 status, note = "找不到出處", "重點的來源或頁碼與參考表不同。"
             elif normalized(fact["text"]) == normalized(answer["text"]):
                 status, note = "一致", "原句、來源與頁碼符合答案表。"
+                if (fact["source"], fact["page"]) != (answer["source"], answer["page"]):
+                    where = "內文" if fact["page"] == 0 else f"{fact['source']} 第 {fact['page']} 頁"
+                    note = f"原句符合答案表；同一句也出現在{where}（答案表 also_in 有列）。"
             else:
                 status, note = "不一致", "找到可能對應的項目，但原句不同；請逐字對照，尤其是日期與條件。"
             if script is not None and fact is not None:
@@ -241,6 +260,16 @@ def make_report(facts: dict, answers: dict, script: dict | None = None,
 def render_html(report: dict) -> str:
     def escaped(value):
         return html.escape("—" if value is None else str(value))
+    speech_lines = report["scores"]["speech_vs_script"].get("lines") or {}
+    fact_lines = report["scores"]["speech_vs_script"].get("fact_lines") or {}
+
+    def speech_cell(item):
+        if item["in_speech"] is not False:
+            return {True: "有對到", None: "未比對"}[item["in_speech"]]
+        heard = "／".join(speech_lines[line_id]["heard"] for line_id in fact_lines.get(item["fact_id"], [])
+                         if line_id in speech_lines and not speech_lines[line_id]["matched"])
+        return '<span class="status bad">未對到</span>' + (f"<small>辨識稿：{escaped(heard)}</small>" if heard else "")
+
     rows = []
     for item in report["items"]:
         css = "ok" if item["status"] == "一致" else "bad" if item["status"] == "不一致" else "neutral"
@@ -248,8 +277,7 @@ def render_html(report: dict) -> str:
         cells = [f"<strong>{escaped(item['label'])}</strong><small>{escaped(item['answer_id'])} / {escaped(item['fact_id'])}</small>",
                  escaped(item["expected"]), escaped(item["found"]),
                  f'<span class="status {css}">{escaped(item["status"])}</span>',
-                 {True: "有對到", False: '<span class="status bad">未對到</span>',
-                  None: "未比對"}[item["in_speech"]],
+                 speech_cell(item),
                  escaped(item["note"]) + f"<small>{escaped(source_label)}</small>"]
         rows.append("<tr>" + "".join(f"<td>{cell}</td>" for cell in cells) + "</tr>")
     counts = report["summary"]["counts"]
@@ -311,7 +339,8 @@ small{display:block;color:#687992}strong{font-weight:650}.status{display:inline-
 """ + speech_details + """
 <p><strong>""" + escaped(script_summary) + """</strong></p>
 """ + script_details + """
-<p class="muted">語音分數反映整段文字的相似度。請查看逐項結果確認截止日與資格。</p></div>
+<p class="muted">語音分數反映整段文字的相似度。請查看逐項結果確認截止日與資格。</p>
+<p class="muted">「有沒有念到」：台詞裡的數字（日期、時間、金額）要全部依序出現在辨識稿；其餘文字容許辨識的同音字，整句相似度至少 0.6。</p></div>
 <h2>逐項核對</h2><p>""" + escaped(summary) + """</p>
 <p class="muted">「未放進影片」依腳本的字卡引用判斷。</p>
 <div class="table-wrap"><table><thead><tr><th>項目</th><th>參考表原句</th><th>作品找到的</th><th>狀態</th><th>有沒有念到</th><th>備註</th></tr></thead><tbody>

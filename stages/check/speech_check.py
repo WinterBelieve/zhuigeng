@@ -63,6 +63,92 @@ def normalize_speech(text: str) -> str:
                    not unicodedata.category(char).startswith("P"))
 
 
+CJK_NUMERALS = "零〇一二兩两三四五六七八九十百千萬万"
+# 含至少一個國字數字的一串（可以夾阿拉伯數字，例如辨識稿的「1萬」）
+MIXED_NUMBER = re.compile(rf"[0-9]*[{CJK_NUMERALS}][0-9{CJK_NUMERALS}]*")
+# 星期幾換成不含數字的記號，免得「星期五」「二十三點」接起來變成 523
+WEEKDAY_TOKEN = dict(zip("一二三四五六日天1234567", "abcdefggabcdefg"))
+# 一句台詞算「有念到」：整句和辨識稿最像的那一段，相似度至少這麼多（容許同音字、少數漏字），
+# 而且台詞裡的數字要全部依序出現（日期錯一個數字就算沒念對）。
+LINE_SIMILARITY = 0.6
+
+
+def mixed_value(run: str) -> int:
+    """國字數字（可夾阿拉伯數字）轉成整數：十二→12、一萬→10000、1萬→10000、30萬→300000、一一五→115。"""
+    if not any(char in UNITS or char in "萬万" for char in run):
+        return int("".join(str(DIGITS[char]) if char in DIGITS else char for char in run))
+    total = section = digit = 0
+    previous_arabic = False
+    for char in run:
+        if char.isascii() and char.isdigit():
+            digit = digit * 10 + int(char) if previous_arabic else int(char)
+            previous_arabic = True
+            continue
+        previous_arabic = False
+        if char in DIGITS:
+            digit = DIGITS[char]
+        elif char in UNITS:
+            section += (digit or 1) * UNITS[char]
+            digit = 0
+        else:  # 萬
+            total += (section + digit or 1) * 10_000
+            section = digit = 0
+    return total + section + digit
+
+
+def comparable(text: str) -> str:
+    """「有沒有念到」用的寫法，台詞和辨識稿用同一套：國字數字一律轉成阿拉伯數字、
+    星期幾換成記號、時:分 改成「點、分」、百分之 N 改成 N，最後去掉空白與標點。
+    兩邊同一套規則，所以「一次」變「1次」也沒關係。"""
+    text = unicodedata.normalize("NFKC", text).casefold()
+    text = re.sub(r"日\s*[(（]([一二三四五六日天1-7])[)）]", lambda m: "日週" + WEEKDAY_TOKEN[m[1]], text)
+    text = re.sub(r"(?:星期|禮拜|週|周)\s*([一二三四五六日天1-7])", lambda m: "週" + WEEKDAY_TOKEN[m[1]], text)
+    text = re.sub(r"(?<![0-9])([0-9]{1,2}):([0-9]{2})(?![0-9])", r"\1點\2分", text)
+    text = re.sub(rf"百分之([0-9{CJK_NUMERALS}]+)", r"\1%", text)
+    text = MIXED_NUMBER.sub(lambda match: str(mixed_value(match[0])), text)
+    return "".join(char for char in text if not char.isspace() and
+                   not unicodedata.category(char).startswith("P"))
+
+
+def best_window(pattern: str, text: str) -> tuple[float, int, int]:
+    """在 text 裡找和 pattern 最像的一段（允許錯字、漏字、多字）。
+
+    回傳（相似度 = 1 − 編輯距離 ÷ pattern 長度，開始位置，結束位置）。
+    """
+    m, n = len(pattern), len(text)
+    if not m or not n:
+        return 0.0, 0, 0
+    previous, previous_start = [0] * (n + 1), list(range(n + 1))
+    for i in range(1, m + 1):
+        current, current_start = [i] + [0] * n, [0] * (n + 1)
+        for j in range(1, n + 1):
+            options = (
+                (previous[j - 1] + (pattern[i - 1] != text[j - 1]), previous_start[j - 1]),
+                (previous[j] + 1, previous_start[j]),
+                (current[j - 1] + 1, current_start[j - 1]),
+            )
+            current[j], current_start[j] = min(options, key=lambda option: option[0])
+        previous, previous_start = current, current_start
+    end = min(range(n + 1), key=lambda j: previous[j])
+    return max(0.0, 1 - previous[end] / m), previous_start[end], end
+
+
+def numbers_heard(spoken: str, region: str) -> bool:
+    """台詞裡的每個數字（日期、時間、金額…）都要依序出現在辨識稿的那一段。"""
+    heard = iter(int(number) for number in re.findall(r"[0-9]+", region))
+    return all(any(value == number for number in heard)
+               for value in (int(number) for number in re.findall(r"[0-9]+", spoken)))
+
+
+def line_heard(spoken: str, heard: str) -> dict:
+    """同音字、少數漏字不算沒念到；數字錯了或整句不在辨識稿裡才算。"""
+    similarity, start, end = best_window(spoken, heard)
+    region = heard[max(0, start - 3):end + 3]
+    numbers_ok = numbers_heard(spoken, region)
+    return {"similarity": round(similarity, 3), "numbers_ok": numbers_ok,
+            "heard": heard[start:end], "matched": similarity >= LINE_SIMILARITY and numbers_ok}
+
+
 def character_scores(reference: str, candidate: str) -> tuple[float, float]:
     """回傳字元 BLEU（最多四階、無平滑）及 ROUGE-L F1。"""
     if not reference or not candidate:
@@ -118,12 +204,16 @@ def check_speech(facts: dict, script: dict | None, transcript: dict | None) -> d
     referenced_ids = dict.fromkeys(fact_id for card in script["cards"] for fact_id in card["fact_ids"])
     line_groups = defaultdict(list)
     all_spoken = []
+    heard_comparable = comparable(transcript.get("text", transcript.get("normalized", "")))
+    line_checks = {}
+    fact_lines = defaultdict(list)
     for card in script["cards"]:
         fact_ids = tuple(dict.fromkeys(card["fact_ids"]))
         for line in card["lines"]:
             spoken = line.get("spoken")
             if not isinstance(spoken, str):
                 return dict(result, reason=f"台詞 {line['id']} 缺少可比對的 spoken 文字。")
+            spoken_comparable = comparable(spoken)
             spoken = normalize_speech(spoken)
             if not spoken:
                 continue
@@ -133,20 +223,19 @@ def check_speech(facts: dict, script: dict | None, transcript: dict | None) -> d
             displayed = "".join(line["text"].split())
             linked_ids = [fact_id for fact_id in fact_ids if fact_id in tokens or
                           (quote := "".join(by_id[fact_id]["text"].split())) and quote in displayed]
+            if linked_ids:
+                line_checks[line["id"]] = line_heard(spoken_comparable, heard_comparable)
             for fact_id in linked_ids:
-                line_groups[fact_id].append((spoken, len(linked_ids) == 1))
+                line_groups[fact_id].append((line_checks[line["id"]]["matched"], len(linked_ids) == 1))
+                fact_lines[fact_id].append(line["id"])
 
     if not all_spoken:
         return dict(result, reason="沒有可比對的台詞 spoken 文字。")
     bleu, rouge_l = character_scores("".join(all_spoken), heard)
+    result["lines"] = line_checks
+    result["fact_lines"] = dict(fact_lines)
     for fact_id in referenced_ids:
-        groups = line_groups[fact_id]
-        matched = []
-        for spoken, is_dedicated in groups:
-            # 明確保留數值邊界，例如 300 元不應在 1300 元中命中。
-            left = r"(?<![0-9負])(?<!小數點)" if spoken[0].isascii() and spoken[0].isdigit() else ""
-            right = r"(?![0-9])" if spoken[-1].isascii() and spoken[-1].isdigit() else ""
-            matched.append((re.search(left + re.escape(spoken) + right, heard) is not None, is_dedicated))
+        matched = line_groups[fact_id]
         if not matched:
             in_speech = None
         elif all(found for found, _ in matched):
