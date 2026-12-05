@@ -259,6 +259,7 @@ def source_notice(page_label):
     return f"詳見原文第 {match[1]} 頁" if match else "詳見公告內文"
 
 
+JUSTIFY_FROM = 45  # 原文框 45 字以上才左右對齊（三行以上的段落）
 CAPTION_CHUNK = 28  # 字幕一次最多顯示的字數（約兩行），整句照念、分段顯示
 BREAK_AFTER = "，。；：、！？,;:!?"
 
@@ -289,7 +290,7 @@ TIME_COLON = "\ue000"  # 0:00、23:59 的冒號不當斷句點，分段後再換
 
 def caption_chunks(text, limit=CAPTION_CHUNK):
     chunks = _caption_chunks(re.sub(r"(?<=[0-9０-９])[:：](?=[0-9０-９])", TIME_COLON, display_text(text)), limit)
-    return [c.replace(TIME_COLON, ":") for c in chunks]
+    return [c.replace(TIME_COLON, ":").strip() for c in chunks]
 
 
 def _caption_chunks(text, limit):
@@ -297,8 +298,13 @@ def _caption_chunks(text, limit):
     chunks, current = [], ""
     for part in parts:
         while len(part) > limit:
-            cut = limit
-            while cut > limit // 2 and bad_cut(part, cut):
+            pieces = -(-len(part) // limit)  # ceil
+            target = -(-len(part) // pieces)
+            # 先找目標附近的自然斷點：括號開頭前、空白後
+            natural = [c for c in range(max(4, target - 7), min(limit, len(part) - 2, target + 7) + 1)
+                       if part[c] in "（(「『【" or part[c - 1] == " "]
+            cut = min(natural, key=lambda c: abs(c - target)) if natural else target
+            while cut > limit // 2 and (bad_cut(part, cut) or part[cut - 1] in "（(「『【" or part[cut] in "）)」』】"):
                 cut -= 1
             if current:
                 chunks.append(current)
@@ -374,20 +380,18 @@ def card_html(card, number, interval, sizes, images):
     quote = card.get("quote") if number in (2, 3, 4) else ""
     if quote:  # 行首的項目符號或編號（○、1.）只在畫面上拿掉，原文其他字不動
         quote = re.sub(r"^\s*(?:[○●◎•◆◇■□▪・※]|\d{1,2}[.、)）])\s*", "", quote)
-    if quote and len(quote) > 30:
-        # 長原文在逗號、分號、冒號後換行分段，只改排版，字一個都不動
-        quote = re.sub(r"([，；：,;]|(?<![0-9０-９]):|:(?![0-9０-９]))(?=.)", "\\1\n", quote)
     page = card.get("page_label") if number in (2, 3, 4) else ""
     caption = "\n".join(line["text"] for line in card["lines"])
     quote_size = fitted_size(quote or "", sizes["quote"], "quote")
     if quote and number == 3 and quote_size < min(MIN_ELIGIBILITY_SIZE, sizes["quote"]):
         quote = source_notice(page)
         quote_size = fitted_size(quote, sizes["quote"], "quote")
-    quotation = tag("blockquote", quote, css_class="quote", size=quote_size)
+    justify = " justify" if len(quote or "") >= JUSTIFY_FROM else ""
+    quotation = tag("blockquote", quote, css_class="quote" + justify, size=quote_size)
     quotation = re.sub(
         r"(?<![0-9０-９])(?:[0-9０-９]{1,4}\s*年\s*)?[0-9０-９]{1,2}\s*月\s*[0-9０-９]{1,2}\s*日"
         r"|[（(](?:星期[一二三四五六日天]|含)[）)]|(?<![0-9０-９])[0-9０-９]{1,4}[％%]"
-        r"|(?<![0-9０-９])[0-9]{2,4}/[0-9]{1,2}(?:/[0-9]{1,2})?(?:\s*[（(][一二三四五六日天][）)])?"
+        r"|(?<![0-9０-９])[0-9]{2,4}/[0-9]{1,2}(?:/[0-9]{1,2})?"
         r"|(?<![0-9０-９])[0-9]{1,2}:[0-9]{2}|[（(][一二三四五六日天][）)]",
         r'<span class="keep-together">\g<0></span>',
         quotation,

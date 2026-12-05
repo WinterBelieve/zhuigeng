@@ -159,7 +159,16 @@
       font-weight: 700;
       line-height: 1.35;
       white-space: pre-wrap;
+      /* 自然換行、標點不放行首；長段落（.justify）左右對齊，短句靠左，免得日期換行時前一行被拉開 */
+      text-align: start;
       text-wrap: balance;
+      line-break: strict;
+    }
+
+    .quote.justify {
+      text-align: justify;
+      text-justify: inter-character;
+      text-wrap: pretty;
     }
 
     .keep-together {
@@ -197,6 +206,7 @@
       font-weight: 600;
       line-height: 1.4;
       text-align: center;
+      line-break: strict;
       white-space: pre-wrap;
     }
 
