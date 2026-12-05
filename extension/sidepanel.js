@@ -87,28 +87,50 @@ async function refreshForActiveTab() {
   }
   const url = tab?.url || "";
   if (CGU_PAGE.test(url)) {
-    try {
-      const response = await fetchWithTimeout(
-        `${getBackendBaseUrl()}/api/lookup?url=${encodeURIComponent(url)}&style=${encodeURIComponent(state.style)}`, 3000);
-      if (response.ok) {
-        const progress = await response.json();
-        state.mode = "live";
-        state.sourceTab = { id: tab.id, windowId: tab.windowId, url };
-        renderProgress(progress);
-        if (progress.stage === "done") {
-          elements.statusMessage.textContent = `這則公告的${styleLabel(state.style)}已經做好，可以直接播放。`;
-        }
-        return;
-      }
-    } catch (error) {
-      // 查不到就當作還沒做過
-    }
+    if (await showExistingJob(tab, url, "這則公告")) return;
     showPageHint("這則公告還沒做過，按「產生短影音」開始。");
   } else if (OUTLOOK_PAGE.test(url)) {
-    showPageHint("點開一封信後，按「產生短影音」。");
+    // Outlook 信件：用和「產生短影音」同一套規則算出這封信的編號，做過就直接顯示重點與影片
+    const outlookKey = await currentOutlookKey(tab);
+    if (outlookKey && await showExistingJob(tab, outlookKey, "這封信")) return;
+    showPageHint(outlookKey ? "這封信還沒做過，按「產生短影音」開始。" : "點開一封信後，按「產生短影音」。");
   } else {
     showPageHint("請打開長庚大學公告頁或 Outlook 信件。");
   }
+}
+
+// 問後端這則（公告網址或 outlook:<編號>）這個風格做過沒有；做過就畫出重點與影片，回傳 true。
+async function showExistingJob(tab, lookupUrl, label) {
+  try {
+    const response = await fetchWithTimeout(
+      `${getBackendBaseUrl()}/api/lookup?url=${encodeURIComponent(lookupUrl)}&style=${encodeURIComponent(state.style)}`, 3000);
+    if (!response.ok) return false;
+    const progress = await response.json();
+    state.mode = "live";
+    state.sourceTab = { id: tab.id, windowId: tab.windowId, url: tab.url };
+    renderProgress(progress);
+    if (progress.stage === "done") {
+      elements.statusMessage.textContent = `${label}的${styleLabel(state.style)}已經做好，可以直接播放。`;
+    }
+    return true;
+  } catch (error) {
+    return false;  // 查不到就當作還沒做過
+  }
+}
+
+// 目前 Outlook 分頁這封信的編號（outlook:<雜湊>）；網址沒帶信件編號時，讀主旨和寄件時間來算。
+async function currentOutlookKey(tab) {
+  let identity = outlookIdentity(tab.url, {});
+  if (!identity) {
+    try {
+      const [injection] = await chrome.scripting.executeScript({ target: { tabId: tab.id }, func: readOutlookMessage });
+      const message = injection?.result;
+      if (message && !message.error) identity = outlookIdentity(tab.url, message);
+    } catch (error) {
+      return "";
+    }
+  }
+  return identity ? `outlook:${await hashText(identity)}` : "";
 }
 
 function showPageHint(message) {
