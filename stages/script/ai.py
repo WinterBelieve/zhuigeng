@@ -14,6 +14,7 @@ from . import core
 BASE_URL = "https://air.cgu.edu.tw/mercuryapi/v1"
 DEFAULT_MODEL = "gpt-6.2-sol"
 TIMEOUT = 90
+LEAD_MAX = 12  # 代號以外的字數上限：台詞只講重點
 
 # 不准出現在 AI 寫的字裡（代號以外）：數字、日期、金額、百分比等，避免 AI 自己加原文沒有的事實
 FORBIDDEN = re.compile(r"[0-9０-９]|[一二三四五六七八九十兩]+\s*[年月日號週天點]|星期|禮拜|明天|後天|下週|下周|今天|月底|月初|元|塊錢|%|％|百分之")
@@ -84,7 +85,7 @@ def prompt(style, title, chosen, required):
 {lines_rule}
 4. heading、caption、台詞裡（代號以外）不可以出現任何數字、日期、星期、金額、百分比，也不可以加原文沒有的事實（例如資格、金額、要交的文件）。
 5. 代號要當成一整段原文放進句子裡，例如「別忘了，{{F1}}」；不要拆開，也不要在代號前後重複它的內容。
-6. 台詞要口語、好念，每句（代號換回原文後）不超過 {core.LIMITS['line']} 字。
+6. 只講重點：每句台詞在代號以外最多 {LEAD_MAX} 個字（例如「別錯過：{{F1}}」）；沒有代號的開場和結尾句也最多 {LEAD_MAX} 個字。heading、caption 也要短。
 
 只輸出 JSON，格式：
 {{"opening": {{"heading": "", "caption": "", "lines": [""]}}, "deadline": {{...}}, "eligibility": {{...}}, "closing": {{...}}}}"""
@@ -122,6 +123,8 @@ def validate(out, required, counts, facts_by_id):
             bare = core.CODE.sub("", x)
             if FORBIDDEN.search(bare):
                 problems.append(f"{cid} 台詞在代號以外出現數字、日期或金額：{x}")
+            elif len(re.sub(r"[，。、：；！？,.:;!? ]", "", bare)) > LEAD_MAX:
+                problems.append(f"{cid} 台詞在代號以外超過 {LEAD_MAX} 字，只講重點：{x}")
             elif len(core.CODE.sub(lambda m: facts_by_id.get(m.group(1), {}).get("text", ""), x)) > core.LIMITS["line"]:
                 problems.append(f"{cid} 台詞換回原文後超過 {core.LIMITS['line']} 字：{x}")
     return problems
