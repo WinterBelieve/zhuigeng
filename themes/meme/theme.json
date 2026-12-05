@@ -21,6 +21,11 @@
     "opening": "char_opening.png",
     "deadline": "char_deadline.png",
     "eligibility": "char_eligibility.png",
-    "closing": "char_closing.png"
+    "closing": "char_closing.png",
+    "scholarship_opening": "cream_opening.png",
+    "scholarship_deadline": "cream_deadline.png",
+    "scholarship_eligibility": "cream_eligibility.png",
+    "scholarship_closing": "cream_closing.png",
+    "graduation_closing": "ufo_pigeon.png"
   }
 }
