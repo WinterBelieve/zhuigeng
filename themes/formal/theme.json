@@ -12,6 +12,10 @@
     "caption": 46
   },
   "speech_rate": 1.0,
-  "images": {},
+  "images": {
+    "scholarship": "bg_scholarship.png",
+    "course": "bg_course.png",
+    "graduation": "bg_graduation.png"
+  },
   "character": {}
 }

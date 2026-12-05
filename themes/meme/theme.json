@@ -1,0 +1,13 @@
+{
+  "images": {
+    "scholarship": "bg_scholarship.png",
+    "course": "bg_course.png",
+    "graduation": "bg_graduation.png"
+  },
+  "character": {
+    "opening": "char_opening.png",
+    "deadline": "char_deadline.png",
+    "eligibility": "char_eligibility.png",
+    "closing": "char_closing.png"
+  }
+}
