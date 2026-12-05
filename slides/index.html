@@ -292,6 +292,34 @@
     line-break: strict;
     word-break: normal;
   }
+  /* 第 2 頁系統圖：左欄瀏覽器、右邊本機後端，流程走 U 字形（上排往右、下排往左） */
+  .sys-map { position: relative; height: 660px; margin: 0 38px; }
+  .sys-zone { position: absolute; top: 0; bottom: 0; border: 3px dashed #b68b56; border-radius: 22px; background: rgba(255,249,233,.38); }
+  .sys-zone.browser { left: 0; width: 360px; }
+  .sys-zone.backend { left: 400px; right: 0; }
+  .sys-zone-label { position: absolute; top: -22px; left: 22px; padding: 2px 16px; background: #f4ead6; border-radius: 10px; font-size: 24px; font-weight: 900; color: #5d4733; white-space: nowrap; }
+  .sys-card { position: absolute; width: 350px; height: 270px; padding: 20px 22px; box-sizing: border-box; display: flex; flex-direction: column; gap: 8px;
+    background: #fffaf0; border: 3px solid #765d43; border-radius: 18px 14px 20px 15px; box-shadow: 7px 8px 0 rgba(101,73,45,.10); }
+  .sys-card.in-browser { width: 328px; }
+  .sys-card header { display: flex; align-items: center; gap: 12px; }
+  .sys-icon { flex: none; display: grid; place-items: center; width: 56px; height: 56px; border-radius: 50%; }
+  .sys-icon svg { width: 32px; height: 32px; fill: none; stroke: #fff; stroke-width: 2.4; stroke-linecap: round; stroke-linejoin: round; }
+  .sys-num { display: block; font-size: 20px; font-weight: 900; color: #9a7b57; letter-spacing: 1px; }
+  .sys-card h3 { margin: 0; font-size: 32px; line-height: 1.12; font-weight: 900; color: #40352c; }
+  .sys-card p { margin: 0; flex: 1; font-size: 27px; line-height: 1.38; font-weight: 650; color: #40352c; line-break: strict; }
+  .sys-chips { display: flex; flex-wrap: wrap; gap: 8px; }
+  .sys-chip { padding: 1px 11px; border-radius: 999px; border: 2px solid; font-size: 20px; font-weight: 800; color: #2b2118; }
+  .act-ext .sys-icon, .sys-icon.act-ext { background: #2f65d9; }
+  .sys-icon.act-code { background: #765d43; }
+  .sys-icon.act-ai { background: #e0663a; }
+  .sys-icon.act-gpu { background: #1f9d73; }
+  .sys-chip.act-ext { background: #dce6fb; border-color: #2f65d9; }
+  .sys-chip.act-code { background: #efe4d2; border-color: #765d43; }
+  .sys-chip.act-ai { background: #fbe0d3; border-color: #e0663a; }
+  .sys-chip.act-gpu { background: #d5f0e6; border-color: #1f9d73; }
+  .sys-arrows { position: absolute; inset: 0; width: 100%; height: 100%; pointer-events: none; overflow: visible; }
+  .sys-arrows .flow { fill: none; stroke: #b68b56; stroke-width: 6; stroke-linecap: round; }
+  .sys-arrows marker path { fill: #b68b56; stroke: none; }
   /* 字級放大：投影時最小的內文也要看得清楚（約 28px 以上） */
   .wire-caption { font-size: 30px; }
   .flow-wire .wire-card p { font-size: 30px; }
@@ -348,15 +376,61 @@
   <section class="slide wire-slide">
     <div class="series-tag">追庚・成果報告</div>
     <h2><span class="wire-num">2</span> 系統怎麼運作</h2>
-    <div class="pipe-grid">
-      <article class="pipe-step"><span class="tag">擴充功能</span><h3>面板讀頁面</h3><p>讀公告頁本文、PDF 附件連結；也能讀 Outlook 信件</p></article>
-      <article class="pipe-step"><span class="tag">本機後端</span><h3>排隊與進度</h3><p>127.0.0.1:8765，一次做一支，做過的直接沿用</p></article>
-      <article class="pipe-step"><span class="tag">read</span><h3>逐頁文字</h3><p>內文記第 0 頁，PDF 附件逐頁抽文字並標頁碼</p></article>
-      <article class="pipe-step"><span class="tag">facts</span><h3>找重點</h3><p>AIR 平台 AI 找截止日、資格；程式逐字確認出現在標示頁</p></article>
-      <article class="pipe-step"><span class="tag">script</span><h3>寫台詞</h3><p>AI 只寫口語引導，重點用代號，程式換回原文、轉成念法</p></article>
-      <article class="pipe-step"><span class="tag">voice</span><h3>BreezyVoice 語音</h3><p>聯發科模型常駐在 RTX 4080，一句一句合成並量長度</p></article>
-      <article class="pipe-step"><span class="tag">cards＋render</span><h3>字卡與影片</h3><p>HyperFrames 排字卡、原文框、出處，輸出 1080×1920 MP4</p></article>
-      <article class="pipe-step"><span class="tag">transcribe＋check</span><h3>驗證</h3><p>語音轉回文字算分數，重點和答案表逐項核對</p></article>
+    <div class="sys-map">
+      <div class="sys-zone browser"><span class="sys-zone-label">Chrome 擴充功能</span></div>
+      <div class="sys-zone backend"><span class="sys-zone-label">本機後端 127.0.0.1:8765：排隊、回報進度、做過的直接沿用</span></div>
+      <svg class="sys-arrows" viewBox="0 0 1628 660" aria-hidden="true">
+        <defs><marker id="sysArrow" viewBox="0 0 10 10" refX="7" refY="5" markerWidth="4.2" markerHeight="4.2" orient="auto"><path d="M0,0 L10,5 L0,10 z"/></marker></defs>
+        <path class="flow" d="M350,165 H406" marker-end="url(#sysArrow)"/>
+        <path class="flow" d="M774,165 H827" marker-end="url(#sysArrow)"/>
+        <path class="flow" d="M1195,165 H1248" marker-end="url(#sysArrow)"/>
+        <path class="flow" d="M1435,306 V350" marker-end="url(#sysArrow)"/>
+        <path class="flow" d="M1254,497 H1201" marker-end="url(#sysArrow)"/>
+        <path class="flow" d="M833,497 H780" marker-end="url(#sysArrow)"/>
+        <path class="flow" d="M412,497 H356" marker-end="url(#sysArrow)"/>
+      </svg>
+
+      <article class="sys-card in-browser" style="left:16px;top:30px">
+        <header><span class="sys-icon act-ext"><svg viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="16" rx="2"/><path d="M3 9h18M6.5 6.5h.01M9.5 6.5h.01"/></svg></span><div><span class="sys-num">01</span><h3>面板讀頁面</h3></div></header>
+        <p>讀公告內文與 PDF 附件連結，也能讀 Outlook 信件</p>
+        <div class="sys-chips"><span class="sys-chip act-ext">擴充功能</span></div>
+      </article>
+      <article class="sys-card" style="left:418px;top:30px">
+        <header><span class="sys-icon act-code"><svg viewBox="0 0 24 24"><path d="M7 3h7l4 4v14H7z"/><path d="M14 3v4h4M10 12h5M10 16h5"/></svg></span><div><span class="sys-num">02 · read</span><h3>逐頁文字</h3></div></header>
+        <p>內文記第 0 頁，PDF 附件逐頁抽文字、標頁碼</p>
+        <div class="sys-chips"><span class="sys-chip act-code">程式</span></div>
+      </article>
+      <article class="sys-card" style="left:839px;top:30px">
+        <header><span class="sys-icon act-ai"><svg viewBox="0 0 24 24"><circle cx="10.5" cy="10.5" r="6"/><path d="M15 15l5 5M8 10.5l2 2 3-3.5"/></svg></span><div><span class="sys-num">03 · facts</span><h3>找重點</h3></div></header>
+        <p>AI 找截止日與資格，程式逐字確認原句在標示頁</p>
+        <div class="sys-chips"><span class="sys-chip act-ai">AI・AIR 平台</span><span class="sys-chip act-code">程式確認</span></div>
+      </article>
+      <article class="sys-card" style="left:1260px;top:30px">
+        <header><span class="sys-icon act-ai"><svg viewBox="0 0 24 24"><path d="M4 20l1-4L16 5l3 3L8 19z"/><path d="M14 7l3 3"/></svg></span><div><span class="sys-num">04 · script</span><h3>寫台詞</h3></div></header>
+        <p>AI 只寫口語串場；重點用代號，程式換回原文</p>
+        <div class="sys-chips"><span class="sys-chip act-ai">AI・AIR 平台</span><span class="sys-chip act-code">程式換原文</span></div>
+      </article>
+
+      <article class="sys-card" style="left:1260px;top:362px">
+        <header><span class="sys-icon act-gpu"><svg viewBox="0 0 24 24"><path d="M4 10v4M8 7v10M12 4v16M16 8v8M20 11v2"/></svg></span><div><span class="sys-num">05 · voice</span><h3>合成語音</h3></div></header>
+        <p>BreezyVoice 常駐顯卡，一句一句合成並量長度</p>
+        <div class="sys-chips"><span class="sys-chip act-gpu">本機模型・RTX 4080</span></div>
+      </article>
+      <article class="sys-card" style="left:839px;top:362px">
+        <header><span class="sys-icon act-code"><svg viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="M10 9.5v5l4.5-2.5z"/></svg></span><div><span class="sys-num">06 · cards＋render</span><h3>字卡與影片</h3></div></header>
+        <p>HyperFrames 排字卡、原文框、出處，輸出直式 MP4</p>
+        <div class="sys-chips"><span class="sys-chip act-code">程式</span></div>
+      </article>
+      <article class="sys-card" style="left:418px;top:362px">
+        <header><span class="sys-icon act-code"><svg viewBox="0 0 24 24"><path d="M12 3l7 3v6c0 4.5-3 7.5-7 9-4-1.5-7-4.5-7-9V6z"/><path d="M9 12l2 2 4-4.5"/></svg></span><div><span class="sys-num">07 · transcribe＋check</span><h3>驗證</h3></div></header>
+        <p>旁白轉回文字算分數，重點和答案表逐項核對</p>
+        <div class="sys-chips"><span class="sys-chip act-ai">AI・語音轉文字</span><span class="sys-chip act-code">程式核對</span></div>
+      </article>
+      <article class="sys-card in-browser" style="left:16px;top:362px">
+        <header><span class="sys-icon act-ext"><svg viewBox="0 0 24 24"><path d="M9 14l-4-4 4-4"/><path d="M5 10h9a5 5 0 010 10h-3"/></svg></span><div><span class="sys-num">08</span><h3>播放與查證</h3></div></header>
+        <p>面板播放影片、看核對結果，一鍵跳回原文</p>
+        <div class="sys-chips"><span class="sys-chip act-ext">擴充功能</span></div>
+      </article>
     </div>
     <p class="wire-caption">截止日與資格全程不讓 AI 改寫：原文由程式從公告搬到畫面，並標出內文或附件第幾頁。</p>
   </section>
